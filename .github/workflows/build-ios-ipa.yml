@@ -41,7 +41,9 @@ jobs:
             AD_HOC_CODE_SIGNING_ALLOWED=YES \
             build 2>&1 | tee xcodebuild.log; then
             echo "========== SWIFT COMPILER ERRORS SUMMARY =========="
-            grep -E "error:" xcodebuild.log || true
+            grep -E "error:" xcodebuild.log | head -n 20 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
             exit 1
           fi
           mkdir -p dist/Payload

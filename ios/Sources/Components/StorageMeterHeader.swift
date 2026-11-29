@@ -146,7 +146,7 @@ struct SpaceDashboardSheet: View {
         }
     }
 
-    private func categoryBar(symbol: String, color: Color, title: String, ratio: Double) -> some View {
+    private func categoryBar(symbol: String, color: Color, title: String, ratio: CGFloat) -> some View {
         HStack(spacing: 10) {
             Image(systemName: symbol)
                 .symbolRenderingMode(.monochrome)
@@ -165,7 +165,7 @@ struct SpaceDashboardSheet: View {
                 }
             }
             .frame(height: 5)
-            Text("\(Int(ratio * 100))%")
+            Text("\(Int(round(ratio * 100)))%")
                 .font(.system(size: 11.5, weight: .bold, design: .monospaced))
                 .foregroundStyle(palette.textSecondary)
                 .frame(width: 34, alignment: .trailing)

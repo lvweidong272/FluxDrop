@@ -97,7 +97,8 @@ struct ComposerBarView: View {
             guard let item = newValue else { return }
             Task {
                 if let data = try? await item.loadTransferable(type: Data.self) {
-                    store.importImage(data: data, suggestedName: "风景照片_\(Int(Date().timeIntervalSince1970 % 10000)).jpg")
+                    let suffix = Int(Date().timeIntervalSince1970) % 10000
+                    store.importImage(data: data, suggestedName: "风景照片_\(suffix).jpg")
                 }
                 selectedPhotoItem = nil
             }
