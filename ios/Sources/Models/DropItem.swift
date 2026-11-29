@@ -1,6 +1,6 @@
 import Foundation
 
-enum DropItemType: String, Codable, CaseIterable {
+enum DropItemType: String, Codable, CaseIterable, Equatable {
     case note
     case code
     case link

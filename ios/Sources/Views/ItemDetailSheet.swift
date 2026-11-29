@@ -13,6 +13,13 @@ struct ComposeSheetView: View {
     @State private var fileImporterPresented = false
     @State private var selectedPhoto: PhotosPickerItem?
 
+    private var autoRecognitionHint: String {
+        let trimmed = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty {
+            return "智能识别：输入后自动归类"
+        }
+        return "已自动识别为：\(DropClassifier.classify(text: trimmed, ttl: .days7).type.label)"
+    }
     var body: some View {
         ZStack {
             palette.background.ignoresSafeArea()
@@ -49,8 +56,7 @@ struct ComposeSheetView: View {
                         .frame(height: 110)
 
                     HStack {
-                        let trimmed = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
-                        Text(trimmed.isEmpty ? "智能识别：输入后自动归类" : "已自动识别为：\(DropClassifier.classify(text: trimmed, ttl: .days7).type.label)")
+                        Text(autoRecognitionHint)
                             .font(.system(size: 11.5, weight: .semibold))
                             .foregroundStyle(palette.accent)
                         Spacer()

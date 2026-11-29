@@ -19,6 +19,7 @@ jobs:
 
       - name: Generate Xcode Project & Build Release IPA
         run: |
+          set -o pipefail
           if [ -d "ios" ]; then
             IOS_DIR="ios"
           elif [ -d "FluxDrop/ios" ]; then
@@ -28,7 +29,7 @@ jobs:
           fi
           cd "$IOS_DIR"
           xcodegen generate
-          xcodebuild \
+          if ! xcodebuild \
             -project FluxDrop.xcodeproj \
             -scheme FluxDrop \
             -configuration Release \
@@ -38,7 +39,11 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             AD_HOC_CODE_SIGNING_ALLOWED=YES \
-            build
+            build 2>&1 | tee xcodebuild.log; then
+            echo "========== SWIFT COMPILER ERRORS SUMMARY =========="
+            grep -E "error:" xcodebuild.log || true
+            exit 1
+          fi
           mkdir -p dist/Payload
           cp -R build/Build/Products/Release-iphoneos/FluxDrop.app dist/Payload/
           cd dist

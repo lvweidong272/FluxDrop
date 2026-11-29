@@ -27,7 +27,7 @@ struct ContentView: View {
     var body: some View {
         GeometryReader { screenGeo in
             let W = max(320, screenGeo.size.width)
-            let popProgress = pushedItem == nil ? 1.0 : min(1.0, max(0.0, edgePopOffset / W))
+            let popProgress: Double = pushedItem == nil ? 1.0 : min(1.0, max(0.0, Double(edgePopOffset / W)))
 
             ZStack {
                 palette.background.ignoresSafeArea()
@@ -157,7 +157,7 @@ struct ContentView: View {
                                                                     Capsule().fill(palette.surfaceSubtle)
                                                                 }
                                                             }
-                                                            .overlay(Capsule().stroke(active ? .clear : palette.border, lineWidth: 1))
+                                                            .overlay(Capsule().stroke(active ? Color.clear : palette.border, lineWidth: 1))
                                                     }
                                                 }
                                             }
@@ -260,7 +260,7 @@ struct ContentView: View {
                     .animation(.easeOut(duration: 0.25), value: store.undoState != nil)
                 }
                 // Exact 1/3 Parallax Speed Offset!
-                .offset(x: pushedItem != nil ? -(1.0 - popProgress) * (W / 3.0) : 0)
+                .offset(x: pushedItem != nil ? -CGFloat(1.0 - popProgress) * (W / 3.0) : 0)
 
                 // LAYER 2: FLOATING TOAST PILL (Dynamic Feedback)
                 if let toast = store.activeToast {

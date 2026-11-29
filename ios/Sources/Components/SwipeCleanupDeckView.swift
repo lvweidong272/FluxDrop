@@ -59,8 +59,9 @@ struct SwipeCleanupDeckView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(palette.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                     } else {
-                        ForEach(Array(queue.prefix(4).enumerated().reversed()), id: \.element.id) { index, item in
-                            fannedCard(item: item, index: index)
+                        let topFour = Array(queue.prefix(4))
+                        ForEach(Array(topFour.indices.reversed()), id: \.self) { index in
+                            fannedCard(item: topFour[index], index: index)
                         }
                     }
                 }
@@ -154,9 +155,13 @@ struct SwipeCleanupDeckView: View {
         .rotationEffect(.degrees(isTop ? Double(drag.width * 0.06) : Double(index) * 2.4), anchor: .bottomTrailing)
         .offset(x: drag.width + CGFloat(index) * 10, y: drag.height * 0.4 + CGFloat(index) * 6)
         .gesture(
-            isTop ? DragGesture()
-                .onChanged { topDrag = $0.translation }
+            DragGesture()
+                .onChanged { val in
+                    guard isTop else { return }
+                    topDrag = val.translation
+                }
                 .onEnded { val in
+                    guard isTop else { return }
                     let dx = val.translation.width
                     withAnimation(.spring(response: 0.34, dampingFraction: 0.78)) {
                         topDrag = .zero
@@ -166,7 +171,8 @@ struct SwipeCleanupDeckView: View {
                             store.delete(id: item.id)
                         }
                     }
-                } : nil
+                },
+            including: isTop ? .all : .none
         )
     }
 

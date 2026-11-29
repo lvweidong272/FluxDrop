@@ -6,12 +6,12 @@ struct SpaceDashboardSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var selectedPeriod = "30天"
-    @State private var animatedUsage: Double = 0
+    @State private var animatedUsage: CGFloat = 0
 
     private let periods = ["7天", "30天", "90天"]
 
-    private var targetUsage: Double {
-        let base: Double = selectedPeriod == "7天" ? 0.48 : (selectedPeriod == "30天" ? 0.72 : 0.81)
+    private var targetUsage: CGFloat {
+        let base: CGFloat = selectedPeriod == "7天" ? 0.48 : (selectedPeriod == "30天" ? 0.72 : 0.81)
         return store.expiredItems.isEmpty ? max(0.24, base - 0.24) : base
     }
 
