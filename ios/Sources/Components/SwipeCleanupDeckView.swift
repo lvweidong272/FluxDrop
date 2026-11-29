@@ -37,7 +37,7 @@ struct SwipeCleanupDeckView: View {
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 18)
+                .padding(.top, 28)
 
                 ZStack {
                     if queue.isEmpty {
@@ -70,6 +70,8 @@ struct SwipeCleanupDeckView: View {
                 .padding(.bottom, 24)
             }
         }
+        .presentationCornerRadius(30)
+        .presentationDragIndicator(.visible)
     }
 
     private func fannedCard(item: DropItem, index: Int) -> some View {

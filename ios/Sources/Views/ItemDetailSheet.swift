@@ -116,8 +116,12 @@ struct ComposeSheetView: View {
 
                 Spacer()
             }
-            .padding(18)
+            .padding(.top, 26)
+            .padding(.horizontal, 18)
+            .padding(.bottom, 18)
         }
+        .presentationCornerRadius(30)
+        .presentationDragIndicator(.visible)
         .fileImporter(isPresented: $fileImporterPresented, allowedContentTypes: [.item], allowsMultipleSelection: false) { res in
             if case .success(let urls) = res, let url = urls.first {
                 store.importFile(from: url, ttl: isPermanent ? .forever : selectedTTL)

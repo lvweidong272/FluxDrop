@@ -17,7 +17,7 @@ struct SpaceDashboardSheet: View {
 
     var body: some View {
         ZStack {
-            palette.background.ignoresSafeArea()
+            palette.surface.ignoresSafeArea()
 
             VStack(spacing: 18) {
                 HStack {
@@ -47,21 +47,21 @@ struct SpaceDashboardSheet: View {
                         }
                     }
                     .padding(3)
-                    .background(palette.surfaceSubtle, in: Capsule())
+                    .background(palette.background, in: Capsule())
                 }
 
                 // Violet-Cyan Donut Ring + Capacity Telemetry
                 HStack(spacing: 22) {
                     ZStack {
                         Circle()
-                            .stroke(palette.surfaceSubtle, lineWidth: 11)
-                            .frame(width: 118, height: 118)
+                            .stroke(palette.background, lineWidth: 11)
+                            .frame(width: 116, height: 116)
 
                         Circle()
                             .trim(from: 0, to: animatedUsage)
                             .stroke(palette.ringGradient, style: StrokeStyle(lineWidth: 11, lineCap: .round))
                             .rotationEffect(.degrees(-90))
-                            .frame(width: 118, height: 118)
+                            .frame(width: 116, height: 116)
 
                         VStack(spacing: 2) {
                             Text("\(Int(round(animatedUsage * 100)))%")
@@ -82,7 +82,7 @@ struct SpaceDashboardSheet: View {
                     }
                 }
 
-                // Category Progress Bars (Matches Dark Reference!)
+                // Category Progress Bars
                 VStack(alignment: .leading, spacing: 10) {
                     Text("内容分类")
                         .font(.system(size: 12.5, weight: .semibold))
@@ -94,7 +94,7 @@ struct SpaceDashboardSheet: View {
                     categoryBar(symbol: "folder", color: palette.fileFG, title: "文件", ratio: 0.14)
                 }
                 .padding(14)
-                .background(palette.surfaceSubtle, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(palette.background.opacity(palette.isDark ? 0.65 : 0.75), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(palette.border, lineWidth: 1))
 
                 Button {
@@ -112,7 +112,7 @@ struct SpaceDashboardSheet: View {
                     .background(palette.accentGradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
 
-                Spacer(minLength: 0)
+                Spacer(minLength: 4)
 
                 VStack(spacing: 2) {
                     Text("by KevinStudio")
@@ -123,9 +123,18 @@ struct SpaceDashboardSheet: View {
                         .foregroundStyle(palette.textTertiary)
                 }
             }
-            .padding(20)
+            .padding(.top, 30)
+            .padding(.horizontal, 22)
+            .padding(.bottom, 18)
         }
-        .presentationDetents([.medium, .large])
+        .overlay(alignment: .top) {
+            RoundedRectangle(cornerRadius: 30, style: .continuous)
+                .strokeBorder(palette.border, lineWidth: 1)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+        }
+        .presentationDetents([.height(525), .large])
+        .presentationCornerRadius(30)
         .presentationDragIndicator(.visible)
         .onAppear { triggerCountUp() }
     }
