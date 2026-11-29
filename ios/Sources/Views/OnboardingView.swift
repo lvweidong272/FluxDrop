@@ -20,10 +20,12 @@ struct OnboardingView: View {
 
             VStack(spacing: 0) {
                 HStack {
-                    HStack(spacing: 7) {
-                        Circle()
-                            .fill(palette.accentGradient)
-                            .frame(width: 8, height: 8)
+                    HStack(spacing: 8) {
+                        Image("AppLogo")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 26, height: 26)
+                            .clipShape(RoundedRectangle(cornerRadius: 6.5, style: .continuous))
                         Text("闪存舱 · FluxDrop")
                             .font(.system(size: 13.5, weight: .bold))
                             .foregroundStyle(palette.textPrimary)

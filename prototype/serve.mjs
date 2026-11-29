@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const htmlPath = path.join(__dirname, 'standalone.html');
+const iconPath = path.join(__dirname, 'apple-touch-icon.png');
 const PORT = Number(process.env.PORT || 5173);
 
 const server = http.createServer((req, res) => {
@@ -20,6 +21,21 @@ const server = http.createServer((req, res) => {
       res.writeHead(200, {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'no-store'
+      });
+      res.end(data);
+    });
+    return;
+  }
+  if (urlPath === '/apple-touch-icon.png' || urlPath === '/favicon.png' || urlPath === '/favicon.ico') {
+    fs.readFile(iconPath, (err, data) => {
+      if (err) {
+        res.writeHead(404);
+        res.end('Icon not found');
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': 'image/png',
+        'Cache-Control': 'public, max-age=3600'
       });
       res.end(data);
     });
