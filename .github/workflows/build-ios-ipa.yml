@@ -1,0 +1,52 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    name: Compile FluxDrop SwiftUI & Package IPA
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project & Build Release IPA
+        run: |
+          if [ -d "ios" ]; then
+            IOS_DIR="ios"
+          elif [ -d "FluxDrop/ios" ]; then
+            IOS_DIR="FluxDrop/ios"
+          else
+            echo "Cannot find ios directory" && exit 1
+          fi
+          cd "$IOS_DIR"
+          xcodegen generate
+          xcodebuild \
+            -project FluxDrop.xcodeproj \
+            -scheme FluxDrop \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/FluxDrop.app dist/Payload/
+          cd dist
+          zip -r -y FluxDrop.ipa Payload
+
+      - name: Upload FluxDrop.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FluxDrop-iOS-Unsigned-IPA
+          path: "**/dist/FluxDrop.ipa"
+          retention-days: 30

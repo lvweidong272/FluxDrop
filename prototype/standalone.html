@@ -1,0 +1,4082 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b0d18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="闪存舱" />
+  <title>闪存舱 · FluxDrop — by KevinStudio</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.32, 1.38, 0.62, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea, [contenteditable="true"] {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background-color: var(--phone-bg);
+      color: var(--text-1);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* True Apple Squircle Continuous Curvature Utility */
+    .squircle {
+      clip-path: url(#apple-squircle-clip);
+      corner-shape: superellipse(1.45);
+    }
+    .squircle-card {
+      border-radius: 20px;
+      corner-shape: superellipse(1.38);
+    }
+    .squircle-panel {
+      border-radius: 28px;
+      corner-shape: superellipse(1.38);
+    }
+
+    /* ==================== LIGHT APPLE THEME ==================== */
+    [data-theme="light"] {
+      color-scheme: light;
+      --canvas-bg: radial-gradient(120% 100% at 15% 10%, #f0f5ff 0%, #e8effc 50%, #dfe8f7 100%);
+      --ambient-ribbon-1: rgba(59, 130, 246, 0.08);
+      --ambient-ribbon-2: rgba(124, 58, 237, 0.06);
+      --phone-bg: #f5f7fc;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --border: rgba(15, 23, 42, 0.06);
+      --border-glow: rgba(37, 99, 235, 0.18);
+
+      --text-1: #0f172a;
+      --text-2: #64748b;
+      --text-3: #94a3b8;
+
+      --accent: #2563eb;
+      --accent-grad: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      --accent-glow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      --accent-soft: #e8f0fe;
+
+      --save-block-bg: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      --del-block-bg: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+
+      --tile-doc: #e8f1ff;
+      --tile-link: #e3f6fc;
+      --tile-code: #e4f9ef;
+      --tile-file: #f0ebff;
+      --tile-save: #fef5e4;
+
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 12px 28px rgba(37, 99, 235, 0.11), 0 3px 8px rgba(15, 23, 42, 0.04);
+      --shadow-panel: 0 20px 48px rgba(30, 58, 138, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      --dock-circle-bg: #eef2f9;
+      --dock-circle-border: rgba(15, 23, 42, 0.05);
+      --bezel: linear-gradient(145deg, #323744 0%, #161922 48%, #282c37 100%);
+    }
+
+    /* ==================== DARK COSMOS VIOLET-CYAN THEME (MATCHES REF IMAGE 2!) ==================== */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --canvas-bg: radial-gradient(95% 85% at 50% 100%, #1c1240 0%, #090b16 52%, #04050b 100%);
+      --ambient-ribbon-1: rgba(56, 189, 248, 0.18);
+      --ambient-ribbon-2: rgba(139, 92, 246, 0.24);
+      --phone-bg: #0b0d18;
+      --surface: #15192b;
+      --surface-2: #1d2238;
+      --surface-glass: rgba(19, 23, 40, 0.94);
+      --border: rgba(148, 163, 255, 0.11);
+      --border-glow: rgba(139, 92, 246, 0.42);
+
+      --text-1: #f8fafc;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
+
+      --accent: #7c3aed;
+      --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      --accent-glow: 0 6px 22px rgba(124, 58, 237, 0.48);
+      --accent-soft: rgba(139, 92, 246, 0.18);
+
+      --save-block-bg: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      --del-block-bg: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+
+      --tile-doc: #192440;
+      --tile-link: #15283a;
+      --tile-code: #132b28;
+      --tile-file: #221c3e;
+      --tile-save: #2d2318;
+
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(139, 92, 246, 0.38);
+      --shadow-panel: 0 24px 56px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --dock-circle-bg: rgba(26, 31, 53, 0.92);
+      --dock-circle-border: rgba(148, 163, 255, 0.14);
+      --bezel: linear-gradient(145deg, #434861 0%, #151726 48%, #282b40 100%);
+    }
+
+    /* Hover Lift (Disabled during active swipe / hold / drag-reorder so inline GPU transform is never overridden!) */
+    .hover-lift {
+      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease;
+    }
+    .hover-lift:not(.is-dragging):not(.reordering-active):not(.hold-armed):hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-glow);
+    }
+    .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+    /* ==================== STAGE & AMBIENT COSMOS RIBBONS ==================== */
+    .stage {
+      position: relative;
+      width: 100%; height: 100%;
+      background: var(--canvas-bg);
+      color: var(--text-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      padding: 18px 26px;
+      transition: background 0.45s ease, color 0.3s ease;
+      overflow: hidden;
+    }
+    .ambient-arc {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(58px);
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+    .arc-left {
+      width: 520px; height: 520px;
+      left: -140px; top: 8%;
+      background: var(--ambient-ribbon-1);
+    }
+    .arc-bottom {
+      width: 680px; height: 320px;
+      bottom: -140px; left: 50%; transform: translateX(-50%);
+      background: var(--ambient-ribbon-2);
+    }
+
+    /* ==================== LEFT COLUMN: SPACE DASHBOARD (LIKE DARK REF!) ==================== */
+    .left-col {
+      position: relative; z-index: 5;
+      width: 344px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Top Theme Switcher Capsule */
+    .mode-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      padding: 8px 10px 8px 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .theme-seg {
+      display: flex;
+      gap: 3px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 999px;
+    }
+    .theme-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .theme-seg-btn.active {
+      background: var(--accent-grad);
+      color: #ffffff;
+      box-shadow: var(--accent-glow);
+    }
+
+    /* Space Data Dashboard Panel */
+    .dash-panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(26px);
+      border: 1px solid var(--border);
+      padding: 20px;
+      box-shadow: var(--shadow-panel);
+    }
+    .dash-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .dash-head-title {
+      font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 7px;
+    }
+    .period-pills {
+      display: flex; gap: 2px; background: var(--surface-2); padding: 3px; border-radius: 999px;
+    }
+    .period-pill {
+      border: none; background: transparent; color: var(--text-2);
+      font-size: 11px; font-weight: 600; padding: 3.5px 8px; border-radius: 999px; cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .period-pill.active { background: var(--accent-grad); color: #fff; }
+
+    .donut-row {
+      display: flex; align-items: center; gap: 18px;
+      margin-bottom: 18px;
+    }
+    .donut-wrap {
+      position: relative; width: 118px; height: 118px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .donut-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .donut-pct {
+      font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+    }
+    .donut-caption { font-size: 10.5px; color: var(--text-2); margin-top: 2px; }
+
+    .capacity-meta {
+      flex: 1; display: flex; flex-direction: column; gap: 9px; font-size: 12px;
+    }
+    .cap-row { display: flex; align-items: center; justify-content: space-between; }
+    .cap-label { display: flex; align-items: center; gap: 6px; color: var(--text-2); }
+    .cap-dot { width: 7px; height: 7px; border-radius: 99px; }
+    .cap-val { font-weight: 700; font-family: var(--font-mono); color: var(--text-1); font-size: 12px; }
+
+    /* Category Progress Bars (Matches Dark Reference Left Panel!) */
+    .cat-section {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+    .cat-heading { font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 10px; }
+    .cat-bar-list { display: flex; flex-direction: column; gap: 9px; }
+    .cat-bar-row {
+      display: flex; align-items: center; gap: 9px; cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .cat-bar-row:hover { transform: translateX(3px); }
+    .cat-mini-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cat-name { font-size: 12px; color: var(--text-1); width: 34px; font-weight: 500; flex-shrink: 0; }
+    .cat-track {
+      flex: 1; height: 5px; border-radius: 99px;
+      background: rgba(148, 163, 184, 0.18); overflow: hidden;
+    }
+    .cat-fill {
+      height: 100%; border-radius: 99px;
+      background: var(--accent-grad);
+      transition: width 0.8s var(--ease-out);
+    }
+    .cat-pct { width: 32px; text-align: right; font-size: 11.5px; font-family: var(--font-mono); font-weight: 700; color: var(--text-2); }
+
+    .purge-wide-btn {
+      width: 100%;
+      border: 1px solid var(--border-glow);
+      background: var(--accent-soft);
+      color: var(--text-1);
+      padding: 11px 16px;
+      border-radius: 15px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .purge-wide-btn:hover { background: var(--accent-grad); color: #ffffff; box-shadow: var(--accent-glow); }
+    .purge-wide-btn:active { transform: scale(0.97); }
+
+    /* Status Toast Banner Card (Bottom-Left in Dark Ref!) */
+    .auto-clean-banner {
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glow);
+      padding: 13px 16px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: var(--shadow-panel);
+    }
+
+    /* ==================== CENTER IPHONE 16 PRO ==================== */
+    .iphone-frame {
+      position: relative; z-index: 10;
+      width: 386px;
+      height: min(826px, calc(100vh - 28px));
+      border-radius: 56px;
+      corner-shape: superellipse(1.42);
+      padding: 10px;
+      background: var(--bezel);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.16);
+      flex-shrink: 0;
+    }
+    .iphone-screen {
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: 47px;
+      corner-shape: superellipse(1.42);
+      background: var(--phone-bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.4s ease;
+    }
+
+    .status-bar {
+      height: 46px;
+      padding: 13px 26px 0;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      font-size: 13px; font-weight: 600; flex-shrink: 0; z-index: 30;
+      transition: opacity 0.2s ease;
+    }
+    .status-bar.hidden-island { opacity: 0; }
+    .status-icons { display: flex; align-items: center; gap: 5px; }
+    .bat { width: 22px; height: 11px; border: 1.4px solid currentColor; border-radius: 3.5px; padding: 1.5px; position: relative; }
+    .bat::after { content: ""; position: absolute; right: -3.5px; top: 2.5px; width: 2px; height: 4px; border-radius: 0 2px 2px 0; background: currentColor; }
+    .bat-in { width: 84%; height: 100%; background: currentColor; border-radius: 1.5px; }
+
+    .dynamic-island {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      height: 28px; min-width: 104px; padding: 0 12px;
+      border-radius: 999px; background: #05060b; color: #ffffff;
+      z-index: 65; display: flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+      transition: all 0.38s var(--spring);
+      white-space: nowrap; pointer-events: none;
+    }
+    .dynamic-island.expanded { height: 34px; min-width: 192px; padding: 0 15px; }
+    .island-inner { display: none; align-items: center; gap: 7px; }
+    .dynamic-island.expanded .island-inner { display: inline-flex; }
+
+    /* Phone Header (Matches "我的闪存备忘 / 随手存 · 自动过期 · 简单高效") */
+    .phone-header {
+      padding: 6px 18px 10px;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .phone-title {
+      font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2;
+    }
+    .phone-subtitle {
+      font-size: 11.5px; color: var(--text-2); margin-top: 3px; font-weight: 400;
+    }
+    .header-icon-btn {
+      width: 34px; height: 34px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text-2);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .header-icon-btn:hover { color: var(--text-1); border-color: var(--border-glow); }
+
+    /* Scroll-Integrated Search Bar + Sticky Filter Row (Zero Height Jump / Zero Clipping!) */
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .header-search-mini {
+      opacity: 0;
+      transform: scale(0.72);
+      width: 0;
+      padding: 0;
+      border-width: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: all 0.22s var(--ease-out);
+    }
+    .header-search-mini.show {
+      opacity: 1;
+      transform: scale(1);
+      width: 34px;
+      border-width: 1px;
+      pointer-events: auto;
+    }
+    .search-box-wrap {
+      padding: 2px 16px 8px;
+      flex-shrink: 0;
+    }
+    .search-bar {
+      height: 39px;
+      border-radius: 14px;
+      corner-shape: superellipse(1.4);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0 13px;
+      display: flex; align-items: center; gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+    .search-bar:focus-within { border-color: var(--accent); }
+    .search-bar input {
+      flex: 1; border: none; outline: none; background: transparent;
+      color: var(--text-1); font-size: 13.5px; font-family: var(--font-sans);
+    }
+    .search-bar input::placeholder { color: var(--text-3); }
+
+    /* Sticky Filter Pills inside Scroll Stream */
+    .filter-row {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: var(--phone-bg);
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 16px 10px;
+      overflow-x: auto; scrollbar-width: none; flex-shrink: 0;
+      transition: background 0.35s ease;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .f-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: 12px; font-weight: 500;
+      padding: 5.5px 11px;
+      border-radius: 999px;
+      cursor: pointer; white-space: nowrap;
+      transition: all 0.22s var(--ease-out);
+    }
+    .f-pill.active {
+      background: var(--accent-grad);
+      border-color: transparent;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: var(--accent-glow);
+    }
+
+    /* ==================== SCROLL STREAM & CARDS ==================== */
+    .feed-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      scrollbar-width: none;
+    }
+    .feed-scroll::-webkit-scrollbar { display: none; }
+    .cards-list {
+      position: relative;
+      padding: 2px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Dashed Drop Slot Placeholder shown between parted cards during Drag-to-Reorder */
+    .reorder-slot-placeholder {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      border-radius: 20px;
+      corner-shape: superellipse(1.38);
+      border: 1.5px dashed var(--border-glow);
+      background: var(--accent-soft);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: top 0.22s var(--ease-out), opacity 0.16s ease;
+    }
+    .reorder-slot-placeholder.active {
+      opacity: 0.62;
+    }
+
+    /* Outer Clip Track — Pure GPU FLIP & Compositor Swipe (Zero Reflow!) */
+    .swipe-track {
+      position: relative;
+      z-index: 2;
+      border-radius: 20px;
+      corner-shape: superellipse(1.38);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+      will-change: transform;
+    }
+    .swipe-track.is-dragging {
+      transition: none;
+    }
+    .swipe-track.hold-armed {
+      z-index: 45 !important;
+      transform: scale(1.026);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34), 0 0 0 1.5px var(--border-glow) !important;
+      transition: transform 0.18s var(--spring), box-shadow 0.18s ease !important;
+    }
+    [data-theme="light"] .swipe-track.hold-armed {
+      box-shadow: 0 16px 34px rgba(37, 99, 235, 0.20), 0 0 0 1.5px rgba(37, 99, 235, 0.36) !important;
+    }
+    .hold-pin-cue {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.9);
+      z-index: 8;
+      background: var(--accent-grad);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: var(--accent-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.16s ease, transform 0.18s var(--spring);
+    }
+    .swipe-track.hold-armed .hold-pin-cue {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+    .swipe-track.entering {
+      animation: cardEnter 0.36s var(--ease-out) both;
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* FULL-BLEED GPU SWIPE BACKGROUND LAYERS (Inset 1px to prevent subpixel corner bleed!) */
+    .swipe-actions-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .swipe-solid-btn {
+      position: absolute;
+      inset: 1px;
+      border-radius: 19px;
+      border: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      pointer-events: none;
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .swipe-solid-btn.active-side {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .swipe-track.reordering-active {
+      z-index: 50 !important;
+      overflow: visible !important;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.46), 0 0 0 1.5px var(--border-glow) !important;
+      transition: none;
+      pointer-events: none;
+    }
+    [data-theme="light"] .swipe-track.reordering-active {
+      box-shadow: 0 20px 42px rgba(37, 99, 235, 0.22), 0 6px 16px rgba(15, 23, 42, 0.10), 0 0 0 1.5px rgba(37, 99, 235, 0.30) !important;
+    }
+    .swipe-track.topped-card .memo-card {
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    [data-theme="light"] .swipe-track.topped-card .memo-card {
+      border-color: rgba(37, 99, 235, 0.22);
+    }
+    .top-pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    [data-theme="light"] .top-pin-badge {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.10);
+    }
+    .drag-grip {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      width: 32px;
+      height: 36px;
+      margin-right: -4px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      opacity: 0.62;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .drag-grip:hover {
+      opacity: 1;
+      color: var(--text-1);
+      background: var(--surface-2);
+    }
+    .drag-grip:active { cursor: grabbing; opacity: 1; }
+
+    /* Right-Swipe Solid Block: ONLY [永久保存] (Never mixed with 置顶!) */
+    .swipe-solid-save {
+      background: var(--save-block-bg);
+      justify-content: flex-start;
+      padding-left: 20px;
+    }
+    .swipe-solid-del {
+      background: var(--del-block-bg);
+      justify-content: flex-end;
+      padding-right: 20px;
+    }
+    .swipe-btn-inner {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Foreground Card Surface (100% Opaque, Pure translate3d GPU Layer) */
+    .memo-card {
+      position: relative; z-index: 2;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      corner-shape: superellipse(1.38);
+      padding: 12px 11px 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      touch-action: pan-y;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .memo-card.longpress-pulse {
+      transform: scale(0.975) !important;
+      transition: transform 0.16s ease !important;
+    }
+    .memo-card:hover { border-color: var(--border-glow); }
+
+    /* 46x46 Apple Squircle Icon Tile */
+    .icon-squircle {
+      width: 46px; height: 46px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .icon-squircle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .memo-info {
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; gap: 3.5px;
+    }
+    .memo-title {
+      font-size: 14.5px; font-weight: 600; color: var(--text-1);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+    .memo-sub {
+      font-size: 11.5px; color: var(--text-2);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .memo-sub .saved-tag { color: #f59e0b; font-weight: 600; }
+    .memo-sub .exp-tag { color: #f43f5e; font-weight: 600; }
+
+    .memo-right {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    }
+
+    /* Floating Glow "+" Squircle FAB with Outer Drop-Shadow Wrapper (Prevents clip-path shadow clipping!) */
+    .fab-shadow-wrap {
+      position: absolute;
+      right: 18px;
+      bottom: 84px;
+      z-index: 30;
+      filter: drop-shadow(0 10px 22px rgba(124, 58, 237, 0.56)) drop-shadow(0 4px 9px rgba(0, 0, 0, 0.44));
+      transition: transform 0.28s var(--ease-out), filter 0.28s ease;
+    }
+    [data-theme="light"] .fab-shadow-wrap {
+      filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.40)) drop-shadow(0 4px 8px rgba(15, 23, 42, 0.16));
+    }
+    .iphone-screen.undo-open .fab-shadow-wrap {
+      transform: translate3d(0, -56px, 0);
+    }
+    .fab-shadow-wrap:hover {
+      transform: translate3d(0, -3px, 0) scale(1.04);
+    }
+    .iphone-screen.undo-open .fab-shadow-wrap:hover {
+      transform: translate3d(0, -59px, 0) scale(1.04);
+    }
+    .fab-shadow-wrap:active {
+      transform: scale(0.92);
+    }
+    .fab-plus {
+      width: 50px; height: 50px;
+      border: none;
+      background: var(--accent-grad);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Bottom 5-Second Undo Snackbar */
+    .undo-snackbar {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 78px;
+      z-index: 42;
+      height: 46px;
+      border-radius: 15px;
+      corner-shape: superellipse(1.38);
+      background: #1c2237;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      padding: 0 8px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-out), transform 0.28s var(--ease-out);
+    }
+    [data-theme="light"] .undo-snackbar {
+      background: #182032;
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    .undo-snackbar.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+    .undo-msg {
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .undo-action-btn {
+      border: none;
+      background: var(--accent-grad);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 6px 13px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .undo-action-btn:hover { filter: brightness(1.08); }
+    .undo-action-btn:active { transform: scale(0.93); }
+    .undo-timer-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+      transform-origin: left center;
+    }
+    @keyframes shrinkTimer5s {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+    .undo-snackbar.visible .undo-timer-bar {
+      animation: shrinkTimer5s 5s linear forwards;
+    }
+
+    /* Bottom Auto-Triage Omnibox Bar (Zero manual category selection!) */
+    .bottom-omnibar {
+      position: relative;
+      z-index: 25;
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px);
+      border-top: 1px solid var(--border);
+      padding: 9px 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .omni-media-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      corner-shape: superellipse(1.38);
+      border: 1px solid var(--dock-circle-border);
+      background: var(--dock-circle-bg);
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s var(--ease-out);
+    }
+    .omni-media-btn:hover {
+      color: var(--text-1);
+      border-color: var(--border-glow);
+      transform: translateY(-1.5px);
+    }
+    .omni-media-btn:active { transform: scale(0.92); }
+    .omni-input-pill {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      border-radius: 14px;
+      corner-shape: superellipse(1.38);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0 6px 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .omni-input-pill:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .omni-input-pill input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-1);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .omni-input-pill input::placeholder {
+      color: var(--text-3);
+      font-size: 12.2px;
+    }
+    .auto-type-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      transition: all 0.18s var(--ease-out);
+    }
+    .auto-type-chip.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .auto-type-chip[data-kind="text"] { background: rgba(59, 130, 246, 0.16); color: #3b82f6; }
+    .auto-type-chip[data-kind="link"] { background: rgba(14, 165, 233, 0.16); color: #0ea5e9; }
+    .auto-type-chip[data-kind="code"] { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+    .omni-send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-grad);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.42;
+      transform: scale(0.94);
+      transition: opacity 0.2s ease, transform 0.2s var(--spring), box-shadow 0.2s ease;
+    }
+    .omni-send-btn.ready {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: var(--accent-glow);
+    }
+    .omni-send-btn:active { transform: scale(0.88); }
+
+    /* iOS Long-Press Frosted Context Menu */
+    .ctx-menu-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 68;
+      background: rgba(6, 9, 20, 0.34);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    [data-theme="light"] .ctx-menu-backdrop {
+      background: rgba(15, 23, 42, 0.20);
+    }
+    .ctx-menu-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ctx-menu-sheet {
+      position: absolute;
+      width: 208px;
+      border-radius: 18px;
+      corner-shape: superellipse(1.38);
+      background: var(--surface-glass);
+      backdrop-filter: blur(28px);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      transform-origin: top center;
+      transform: scale(0.86);
+      opacity: 0;
+      transition: transform 0.24s var(--spring), opacity 0.18s ease;
+    }
+    [data-theme="light"] .ctx-menu-sheet {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .ctx-menu-backdrop.open .ctx-menu-sheet {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .ctx-menu-head {
+      padding: 10px 14px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ctx-menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-1);
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .ctx-menu-item + .ctx-menu-item {
+      border-top: 1px solid var(--border);
+    }
+    .ctx-menu-item:hover {
+      background: var(--surface-2);
+    }
+    .ctx-menu-item.danger {
+      color: #f43f5e;
+      font-weight: 600;
+    }
+
+    /* ==================== DYNAMIC FIRST-LAUNCH ONBOARDING TUTORIAL ==================== */
+    .onboarding-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 72;
+      background: var(--phone-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 50px 22px 28px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+      transition: opacity 0.34s var(--ease-out), transform 0.38s var(--ease-out);
+      overflow: hidden;
+    }
+    .onboarding-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+    .ob-glow-orb {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      left: 50%;
+      top: 19%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.24) 0%, rgba(56, 189, 248, 0.08) 52%, transparent 74%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+    [data-theme="light"] .ob-glow-orb {
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, rgba(14, 165, 233, 0.07) 52%, transparent 74%);
+    }
+    .ob-topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ob-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+    .ob-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--accent-grad);
+      box-shadow: var(--accent-glow);
+    }
+    .ob-skip-btn {
+      border: none;
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .ob-skip-btn:hover { color: var(--text-1); }
+
+    .ob-slides-viewport {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .ob-slides-track {
+      display: flex;
+      width: 100%;
+      flex-shrink: 0;
+      align-items: center;
+      transition: transform 0.44s var(--ease-out);
+      will-change: transform;
+    }
+    .ob-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
+      padding: 0 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .ob-stage-card {
+      width: 100%;
+      height: 224px;
+      border-radius: 28px;
+      corner-shape: superellipse(1.38);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .ob-step-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .ob-step-tag { color: #a78bfa; }
+    .ob-slide-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-1);
+      margin-bottom: 10px;
+    }
+    .ob-slide-desc {
+      font-size: 13.2px;
+      line-height: 1.62;
+      color: var(--text-2);
+      max-width: 282px;
+    }
+
+    /* Slide 1 Micro-Animation: Auto-Triage Fan-Out */
+    .ob-s1-input {
+      width: 214px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-glow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 12px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-bottom: 20px;
+      animation: obPulseInput 3.2s ease-in-out infinite;
+    }
+    .ob-s1-send {
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      background: var(--accent-grad);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ob-s1-badges {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .ob-s1-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-1);
+      animation: obFloatChip 3.2s ease-in-out infinite;
+    }
+    .ob-s1-chip:nth-child(2) { animation-delay: 0.35s; }
+    .ob-s1-chip:nth-child(3) { animation-delay: 0.7s; }
+    @keyframes obPulseInput {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-3px) scale(1.02); }
+    }
+    @keyframes obFloatChip {
+      0%, 100% { transform: translateY(0); opacity: 0.86; }
+      50% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* Slide 2 Micro-Animation: Default TTL vs Permanent Save */
+    .ob-s2-stack {
+      width: 232px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ob-s2-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .ob-ttl-progress {
+      margin-top: 5px;
+      height: 4px;
+      width: 100%;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .ob-ttl-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+      transform-origin: left center;
+      animation: obShrinkTtl 3.4s ease-in-out infinite;
+    }
+    @keyframes obShrinkTtl {
+      0% { transform: scaleX(0.95); opacity: 1; }
+      65% { transform: scaleX(0.18); opacity: 0.85; }
+      100% { transform: scaleX(0.95); opacity: 1; }
+    }
+    .ob-perm-glow {
+      border-color: rgba(245, 158, 11, 0.34);
+      animation: obPermBreath 2.8s ease-in-out infinite;
+    }
+    @keyframes obPermBreath {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      50% { box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16); }
+    }
+
+    /* Slide 3 Micro-Animation: Gesture Demo Track (Zero subpixel color bleed!) */
+    .ob-s3-track {
+      width: 244px;
+      height: 60px;
+      border-radius: 17px;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .ob-s3-bg-save {
+      position: absolute;
+      inset: 1.5px 46% 1.5px 1.5px;
+      border-radius: 15.5px 0 0 15.5px;
+      background: var(--save-block-bg);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      padding-left: 13px;
+      opacity: 0;
+      animation: obSaveReveal 4.4s linear infinite;
+    }
+    .ob-s3-bg-del {
+      position: absolute;
+      inset: 1.5px 1.5px 1.5px 46%;
+      border-radius: 0 15.5px 15.5px 0;
+      background: var(--del-block-bg);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 13px;
+      opacity: 0;
+      animation: obDelReveal 4.4s linear infinite;
+    }
+    .ob-s3-card {
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      animation: obSwipeDemo 4.4s cubic-bezier(0.32, 0.94, 0.42, 1) infinite;
+    }
+    @keyframes obSaveReveal {
+      0%, 13% { opacity: 0; }
+      16%, 53% { opacity: 1; }
+      56%, 100% { opacity: 0; }
+    }
+    @keyframes obDelReveal {
+      0%, 63% { opacity: 0; }
+      66%, 97% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    @keyframes obSwipeDemo {
+      0%, 14% { transform: translate3d(0, 0, 0); }
+      32%, 44% { transform: translate3d(72px, 0, 0); }
+      56%, 64% { transform: translate3d(0, 0, 0); }
+      80%, 90% { transform: translate3d(-68px, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .ob-s3-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .ob-s3-pills span {
+      white-space: nowrap;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 8.5px;
+      border-radius: 999px;
+    }
+
+    .ob-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .ob-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ob-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(148, 163, 184, 0.34);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.28s var(--ease-out);
+    }
+    .ob-dot.active {
+      width: 22px;
+      background: var(--accent-grad);
+    }
+    .ob-cta-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 16px;
+      corner-shape: superellipse(1.38);
+      background: var(--accent-grad);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: var(--accent-glow);
+      transition: transform 0.18s var(--ease-out), filter 0.18s ease;
+    }
+    .ob-cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .ob-cta-btn:active { transform: scale(0.97); }
+
+    .home-bar {
+      position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+      width: 122px; height: 4px; border-radius: 99px;
+      background: rgba(148, 163, 184, 0.32); pointer-events: none; z-index: 80;
+    }
+
+    /* ==================== RIGHT COLUMN: PERMANENT SAVE CARD + SWIPE DEMO + FANNED STACK ==================== */
+    .right-col {
+      position: relative; z-index: 5;
+      width: 372px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Featured Permanent Save Showcase Card (Top-Right in Dark Ref!) */
+    .perm-showcase-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(26px);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-panel);
+    }
+
+    /* Fanned Swipe Stack Stage */
+    .fanned-stage {
+      position: relative;
+      height: 316px;
+      padding-right: 22px;
+    }
+    .fanned-card {
+      position: absolute; inset: 0 20px 0 0;
+      background: var(--surface);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-panel);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform-origin: bottom right;
+      transition: transform 0.36s var(--ease-out), opacity 0.28s ease;
+      touch-action: none;
+    }
+    .fanned-card.dragging { transition: none; cursor: grabbing; }
+    .stack-btn-row {
+      display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px;
+    }
+    .stack-btn {
+      border: none; border-radius: 14px; corner-shape: superellipse(1.38);
+      padding: 9px 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 11.5px; font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      transition: transform 0.16s ease, filter 0.18s ease;
+    }
+    .stack-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .stack-btn:active { transform: scale(0.94); }
+
+    /* iOS UINavigationController 1/3 Parallax Viewport & Pushed Pages */
+    .nav-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+    }
+    .main-root-page {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--phone-bg);
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+    .nav-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 48;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+    .push-page {
+      position: absolute;
+      inset: 0;
+      z-index: 54;
+      background: var(--phone-bg);
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(100%, 0, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      box-shadow: none;
+      visibility: hidden;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .push-page.mounted {
+      visibility: visible;
+      box-shadow: -12px 0 28px rgba(0, 0, 0, 0.26);
+      pointer-events: auto;
+    }
+    .edge-swipe-hit {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 34px;
+      z-index: 20;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .edge-pill-cue {
+      position: absolute;
+      left: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 42px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.25);
+      pointer-events: none;
+    }
+    .push-nav-bar {
+      height: 46px;
+      padding: 0 14px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .nav-back-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 6px;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .nav-back-btn { color: #a78bfa; }
+    .detail-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scrollbar-width: none;
+    }
+    .detail-scroll::-webkit-scrollbar { display: none; }
+
+    /* Compose Push Page */
+    .compose-sheet {
+      padding: 8px 16px 22px;
+      gap: 14px;
+    }
+    .compose-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 13px;
+      box-shadow: var(--shadow-card);
+    }
+    .compose-box textarea {
+      width: 100%; height: 104px; border: none; outline: none; resize: none;
+      background: transparent; color: var(--text-1); font-size: 14.5px; line-height: 1.55; font-family: var(--font-sans);
+    }
+    .ios-toggle {
+      width: 44px; height: 26px; border-radius: 99px; border: none; padding: 2px;
+      background: rgba(148,163,184,0.32); cursor: pointer; transition: background 0.22s ease;
+    }
+    .ios-toggle.on { background: #7c3aed; }
+    [data-theme="light"] .ios-toggle.on { background: #2563eb; }
+    .ios-knob {
+      width: 22px; height: 22px; border-radius: 99px; background: #fff;
+      transition: transform 0.24s var(--spring);
+    }
+    .ios-toggle.on .ios-knob { transform: translateX(18px); }
+
+    /* Drop Mask */
+    .drop-mask {
+      position: absolute; inset: 10px; border-radius: 40px; z-index: 75;
+      background: rgba(99, 102, 241, 0.90); color: #fff; backdrop-filter: blur(12px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .drop-mask.show { opacity: 1; pointer-events: auto; }
+
+    /* Subtle KevinStudio Signature & Multi-Platform Roadmap Colophon */
+    .studio-colophon {
+      padding: 16px 16px 124px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .studio-colophon::before {
+      content: "";
+      width: 36px;
+      height: 1.5px;
+      border-radius: 99px;
+      background: var(--border);
+      margin-bottom: 6px;
+    }
+    .studio-colophon-brand {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      letter-spacing: 0.02em;
+      opacity: 0.85;
+    }
+    .studio-colophon-road {
+      font-size: 10.5px;
+      color: var(--text-3);
+      letter-spacing: 0.01em;
+      opacity: 0.82;
+    }
+    .ob-studio-credit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin-top: 2px;
+      text-align: center;
+    }
+    .ob-studio-credit strong {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-2);
+      letter-spacing: 0.03em;
+    }
+    .ob-studio-credit span {
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+
+    @media (max-width: 1150px) { .left-col { display: none; } }
+    @media (max-width: 820px) {
+      .right-col, .ambient-arc { display: none; }
+      .stage {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        padding: 0;
+        background: var(--phone-bg);
+      }
+      .iphone-frame {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        padding: 0;
+        background: var(--phone-bg);
+        box-shadow: none;
+      }
+      .iphone-screen {
+        border-radius: 0;
+        background: var(--phone-bg);
+      }
+      /* On real iPhone / mobile screens: hide simulated status bar & home bar, leave generous room below iOS status/Liquid-Glass zone! */
+      .status-bar, .home-bar { display: none; }
+      .dynamic-island {
+        top: max(52px, calc(10px + env(safe-area-inset-top)));
+        opacity: 0;
+      }
+      .dynamic-island.expanded { opacity: 1; }
+      .phone-header {
+        padding-top: max(56px, calc(16px + env(safe-area-inset-top)));
+      }
+      .push-nav-bar {
+        height: max(96px, calc(48px + env(safe-area-inset-top)));
+        padding-top: max(48px, env(safe-area-inset-top));
+      }
+      .compose-sheet {
+        padding-top: max(52px, calc(14px + env(safe-area-inset-top)));
+      }
+      .onboarding-overlay {
+        padding-top: max(56px, calc(22px + env(safe-area-inset-top)));
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      }
+      .bottom-omnibar {
+        padding-bottom: calc(10px + env(safe-area-inset-bottom));
+      }
+      .fab-shadow-wrap {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+      .undo-snackbar {
+        bottom: calc(68px + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mathematical Continuous Curvature Apple Squircle SVG ClipPath (G2 Superellipse Approximation) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <clipPath id="apple-squircle-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.5,0 C 0.11,0 0,0.11 0,0.5 C 0,0.89 0.11,1 0.5,1 C 0.89,1 1,0.89 1,0.5 C 1,0.11 0.89,0 0.5,0 Z" />
+      </clipPath>
+      <linearGradient id="ringVioletCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a855f7" />
+        <stop offset="50%" stop-color="#6366f1" />
+        <stop offset="100%" stop-color="#22d3ee" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="stage" class="stage" data-theme="dark">
+    <div class="ambient-arc arc-left"></div>
+    <div class="ambient-arc arc-bottom"></div>
+
+    <!-- ==================== LEFT COLUMN: THEME SWITCHER + SPACE DATA DASHBOARD ==================== -->
+    <aside class="left-col">
+      <div class="mode-switcher-bar squircle-card">
+        <span style="font-size:13px;font-weight:700">界面风格预览</span>
+        <div class="theme-seg">
+          <button class="theme-seg-btn" id="btnLightMode">极简浅色</button>
+          <button class="theme-seg-btn active" id="btnDarkMode">暗夜流光</button>
+        </div>
+      </div>
+
+      <!-- Space Data Dashboard (Matches Left Card in Dark Ref!) -->
+      <div class="dash-panel squircle-panel">
+        <div class="dash-head">
+          <div class="dash-head-title">
+            <span id="dashHeadIcon" style="display:flex"></span>
+            <span>空间数据看板</span>
+          </div>
+          <div class="period-pills" id="periodPills"></div>
+        </div>
+
+        <div class="donut-row">
+          <div class="donut-wrap">
+            <svg width="118" height="118" viewBox="0 0 118 118">
+              <circle cx="59" cy="59" r="47" fill="none" stroke="rgba(148,163,184,0.15)" stroke-width="11" />
+              <circle id="donutArc" cx="59" cy="59" r="47" fill="none" stroke="url(#ringVioletCyan)" stroke-width="11"
+                stroke-linecap="round" stroke-dasharray="295.31" stroke-dashoffset="295.31"
+                transform="rotate(-90 59 59)"
+                style="transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1)" />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-pct tabular" id="countUpPct">0%</span>
+              <span class="donut-caption">空间使用</span>
+            </div>
+          </div>
+
+          <div class="capacity-meta">
+            <div class="cap-row">
+              <span class="cap-label"><i class="cap-dot" style="background:#a855f7"></i>总容量</span>
+              <span class="cap-val tabular">1.0 GB</span>
+            </div>
+            <div class="cap-row">
+              <span class="cap-label"><i class="cap-dot" style="background:#38bdf8"></i>已用</span>
+              <span class="cap-val tabular" id="usedMbVal">720 MB</span>
+            </div>
+            <div class="cap-row">
+              <span class="cap-label"><i class="cap-dot" style="background:#64748b"></i>可用</span>
+              <span class="cap-val tabular" id="freeMbVal">280 MB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-section">
+          <div class="cat-heading">内容分类</div>
+          <div class="cat-bar-list" id="catBarList"></div>
+        </div>
+
+        <button class="purge-wide-btn" id="purgeExpiredBtn">
+          <span id="purgeTrashIcon" style="display:flex"></span>
+          <span id="purgeBtnLabel">一键清理过期内容</span>
+        </button>
+      </div>
+
+      <!-- Bottom-Left Status Card (Matches Dark Ref!) -->
+      <div class="auto-clean-banner squircle-card hover-lift" id="resetDemoCard" style="cursor:pointer" title="点击重置演示数据并重播动效">
+        <div class="squircle" style="width:38px;height:38px;background:linear-gradient(135deg,#6366f1,#38bdf8);display:flex;align-items:center;justify-content:center;flex-shrink:0" id="checkBannerIcon"></div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:13.5px;font-weight:700">自动保质期守护</span>
+            <span style="font-size:11.5px;color:var(--text-2)" class="tabular">默认 7天</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-2);margin-top:2px">到期自动归集清理 · 点击可重播演示动效</div>
+        </div>
+      </div>
+
+      <!-- Studio Copyright & Multi-Platform Roadmap Note -->
+      <div style="padding:2px 8px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-3)">
+        <span style="font-weight:600;color:var(--text-2)">by KevinStudio</span>
+        <span>等待上架 iOS · 后续适配 Android / HarmonyOS</span>
+      </div>
+    </aside>
+
+    <!-- ==================== CENTER 1:1 IPHONE ==================== -->
+    <main class="iphone-frame">
+      <div class="iphone-screen" id="phoneScreen">
+        <div class="dynamic-island" id="dynamicIsland">
+          <span class="island-inner" id="islandInner"></span>
+        </div>
+
+        <div class="status-bar" id="statusBar">
+          <span class="tabular">9:41</span>
+          <div class="status-icons">
+            <svg width="14" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="1" y="7" width="2.3" height="4" rx="1"/><rect x="5" y="5" width="2.3" height="6" rx="1"/><rect x="9" y="3" width="2.3" height="8" rx="1"/><rect x="13" y="1" width="2.3" height="10" rx="1"/></svg>
+            <svg width="14" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+            <div class="bat"><div class="bat-in"></div></div>
+          </div>
+        </div>
+
+        <div class="nav-viewport" id="navViewport">
+          <!-- LAYER 1: ROOT MAIN PAGE (Moves at -1/3 Parallax Speed!) -->
+          <div class="main-root-page" id="mainRootPage">
+            <!-- Header -->
+            <div class="phone-header">
+              <div>
+                <div class="phone-title" style="display:flex;align-items:baseline;gap:7px">
+                  <span>闪存舱</span>
+                  <span style="font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:0.01em">FluxDrop</span>
+                </div>
+                <div class="phone-subtitle">随手存 · 自动过期 · 简单高效</div>
+              </div>
+              <div class="header-actions-group">
+                <button class="header-icon-btn header-search-mini" id="collapsedSearchBtn" title="展开搜索框"></button>
+                <button class="header-icon-btn" id="onboardingHelpBtn" title="查看应用动态引导"></button>
+                <button class="header-icon-btn" id="phoneThemeToggle" title="切换浅色 / 暗夜流光"></button>
+              </div>
+            </div>
+
+            <!-- Unified Scroll Stream: Search Bar scrolls away naturally, Filter Row sticks at top! -->
+            <div class="feed-scroll" id="feedScroll">
+              <div class="search-box-wrap" id="searchBoxWrap">
+                <div class="search-bar">
+                  <span id="searchIconHolder" style="color:var(--text-3);display:flex"></span>
+                  <input id="searchInput" placeholder="搜索内容..." autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="filter-row" id="filterRow"></div>
+
+              <div class="cards-list" id="cardsList"></div>
+
+              <footer class="studio-colophon">
+                <div class="studio-colophon-brand">闪存舱 FluxDrop · by KevinStudio</div>
+                <div class="studio-colophon-road">等待上架 iOS · 后续会适配 Android、HarmonyOS</div>
+              </footer>
+            </div>
+
+            <!-- Floating Squircle "+" FAB wrapped in Drop-Shadow Container -->
+            <div class="fab-shadow-wrap" id="fabWrap">
+              <button class="fab-plus squircle" id="fabPlusBtn" title="展开完整闪存编辑器"></button>
+            </div>
+
+            <!-- Bottom 5-Second Undo Toast Bar -->
+            <div class="undo-snackbar" id="undoSnackbar" role="status" aria-live="polite">
+              <div class="undo-msg">
+                <span id="undoTrashMini" style="display:flex;color:#f87171"></span>
+                <span id="undoMsgText">已删除条目</span>
+              </div>
+              <button type="button" class="undo-action-btn" id="undoActionBtn">撤销</button>
+              <div class="undo-timer-bar" id="undoTimerBar"></div>
+            </div>
+
+            <!-- Bottom Auto-Triage Omnibox Bar (Replaces Manual 5-Category Dock!) -->
+            <input type="file" id="hiddenFilePicker" style="display:none" />
+            <input type="file" id="hiddenImgPicker" accept="image/*" style="display:none" />
+            <div class="bottom-omnibar" id="bottomOmnibar">
+              <button type="button" class="omni-media-btn" id="omniImgBtn" title="上传图片（自动归入图片）"></button>
+              <button type="button" class="omni-media-btn" id="omniFileBtn" title="上传文件（自动归入文件）"></button>
+              <div class="omni-input-pill">
+                <input id="quickAutoInput" placeholder="输入文字、链接或取件码，自动归类..." autocomplete="off" />
+                <span class="auto-type-chip" id="liveTypeChip" data-kind="text">文本</span>
+              </div>
+              <button type="button" class="omni-send-btn" id="quickSendBtn" title="发送并自动归类"></button>
+            </div>
+          </div>
+
+          <!-- LAYER 2: PARALLAX DIMMING SCRIM (Opacity decreases linearly with edge-swipe progress!) -->
+          <div class="nav-scrim" id="navScrim"></div>
+
+          <!-- LAYER 3A: REAL CONTENT DETAIL PAGE (Pushed on Card Click, Edge-Swipe Right to Pop!) -->
+          <div class="push-page" id="detailPushPage">
+            <div class="edge-swipe-hit" data-edge-zone="true" title="按住左边缘向右滑动返回"><div class="edge-pill-cue"></div></div>
+            <div class="push-nav-bar">
+              <button type="button" class="nav-back-btn" id="detailBackBtn">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                <span>返回</span>
+              </button>
+              <span style="font-size:15px;font-weight:700" id="detailNavTitle">内容详情</span>
+              <span style="font-size:11px;color:var(--text-3)">左缘右滑返回</span>
+            </div>
+            <div class="detail-scroll" id="detailBody"></div>
+          </div>
+
+          <!-- LAYER 3B: NEW COMPOSE PUSH PAGE (Also supports 1/3 Parallax Edge-Swipe Back!) -->
+          <div class="push-page compose-sheet" id="composeSheet">
+            <div class="edge-swipe-hit" data-edge-zone="true" title="按住左边缘向右滑动返回"><div class="edge-pill-cue"></div></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px">
+              <button id="closeComposeBtn" type="button" class="nav-back-btn" style="padding-left:0">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                <span>返回</span>
+              </button>
+              <span style="font-size:16px;font-weight:700">发送闪存</span>
+              <button id="submitComposeBtn" style="border:none;background:var(--accent-grad);color:#fff;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer">发送</button>
+            </div>
+
+            <div class="compose-box squircle-card">
+              <textarea id="composeInput" maxlength="200" placeholder="随手粘贴或输入文字、网页链接、取件码，系统将自动识别分类..."></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                <span style="font-size:11.5px;color:var(--accent);font-weight:600" id="composeAutoHint">智能识别：输入后自动归类</span>
+                <span style="font-size:11.5px;color:var(--text-3)" class="tabular" id="composeCount">0/200</span>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px" id="composeQuickGrid"></div>
+
+            <div class="compose-box squircle-card" style="padding:0;overflow:hidden">
+              <div id="ttlCycleRow" style="display:flex;justify-content:space-between;align-items:center;padding:13px 15px;cursor:pointer;font-size:14px">
+                <span>保质期</span>
+                <span style="color:var(--text-2);font-weight:600" id="ttlValLabel">7天 ›</span>
+              </div>
+              <div style="height:1px;background:var(--border)"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 15px;font-size:14px">
+                <span>重要内容（永久保存）</span>
+                <button type="button" class="ios-toggle" id="permToggle"><div class="ios-knob"></div></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- iOS Long-Press / Right-Click Frosted Context Menu -->
+        <div class="ctx-menu-backdrop" id="cardContextBackdrop">
+          <div class="ctx-menu-sheet" id="cardContextSheet"></div>
+        </div>
+
+        <!-- Sleek Animated First-Launch Onboarding Tutorial -->
+        <div class="onboarding-overlay" id="onboardingOverlay">
+          <div class="ob-glow-orb"></div>
+          <div class="ob-topbar">
+            <div class="ob-brand-pill">
+              <span class="ob-brand-dot"></span>
+              <span>闪存舱 · FluxDrop</span>
+            </div>
+            <button type="button" class="ob-skip-btn" id="obSkipBtn">跳过</button>
+          </div>
+
+          <div class="ob-slides-viewport" id="obViewport">
+            <div class="ob-slides-track" id="obTrack">
+              <!-- Slide 1: Auto-Triage -->
+              <div class="ob-slide">
+                <div class="ob-stage-card">
+                  <div class="ob-s1-input">
+                    <span>取件码 5827 / https://...</span>
+                    <span class="ob-s1-send" id="obSendIcon"></span>
+                  </div>
+                  <div class="ob-s1-badges" id="obAutoBadges"></div>
+                </div>
+                <span class="ob-step-tag">STEP 01 · 智能归类</span>
+                <div class="ob-slide-title">随手一发，自动归类</div>
+                <div class="ob-slide-desc">无需手动选择类型。无论是文字、网页链接、取件码还是图片文件，发进来即刻自动识别整理。</div>
+              </div>
+
+              <!-- Slide 2: Default TTL vs Permanent Save -->
+              <div class="ob-slide">
+                <div class="ob-stage-card">
+                  <div class="ob-s2-stack" id="obTtlVisual"></div>
+                </div>
+                <span class="ob-step-tag">STEP 02 · 自动清淤</span>
+                <div class="ob-slide-title">自带保质期，告别堆积</div>
+                <div class="ob-slide-desc">临时内容默认 7 天到期自动清理；真正重要的资料设为「永久保存」，让空间始终清爽轻盈。</div>
+              </div>
+
+              <!-- Slide 3: Intuitive Gestures -->
+              <div class="ob-slide">
+                <div class="ob-stage-card">
+                  <div class="ob-s3-track" id="obGestureVisual"></div>
+                  <div class="ob-s3-pills">
+                    <span>右滑永久保存</span>
+                    <span>左滑过半秒删</span>
+                    <span>长按置顶/拖拽</span>
+                  </div>
+                </div>
+                <span class="ob-step-tag">STEP 03 · 直觉交互</span>
+                <div class="ob-slide-title">丝滑手势，一触即达</div>
+                <div class="ob-slide-desc">右滑直接永久保存，左滑过半顺滑删除；长按松手即可置顶，长按上下移动自由拖拽排序。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ob-footer">
+            <div class="ob-dots" id="obDots">
+              <button type="button" class="ob-dot active" data-step="0"></button>
+              <button type="button" class="ob-dot" data-step="1"></button>
+              <button type="button" class="ob-dot" data-step="2"></button>
+            </div>
+            <button type="button" class="ob-cta-btn" id="obNextBtn">下一步</button>
+            <div class="ob-studio-credit">
+              <strong>by KevinStudio</strong>
+              <span>等待上架 iOS · 后续会适配 Android、HarmonyOS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="drop-mask" id="dropMask">
+          <div id="dropCloudHolder"></div>
+          <div style="font-size:16px;font-weight:700">松手存入闪存舱 · FluxDrop</div>
+          <div style="font-size:12px;opacity:0.85">自动识别类型并开启保质期</div>
+        </div>
+
+        <div class="home-bar"></div>
+      </div>
+    </main>
+
+    <!-- ==================== RIGHT COLUMN: PERMANENT SAVE CARD + FANNED SWIPE STACK ==================== -->
+    <section class="right-col">
+      <!-- Top-Right Card: Permanent Save Quick Vault (Matches Top-Right in Dark Ref!) -->
+      <div class="perm-showcase-card squircle-panel hover-lift">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px">
+          <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fb923c">
+            <span id="lockMiniIcon" style="display:flex"></span>
+            <span>重要内容 · 永久保存</span>
+          </div>
+          <button id="filterSavedLink" style="border:none;background:transparent;color:var(--text-2);font-size:12px;cursor:pointer">查看全部 ›</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:13px">
+          <div class="icon-squircle squircle" style="background:var(--tile-file)" id="featuredPermIcon"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;font-weight:700" id="featuredPermTitle">项目方案.pdf</div>
+            <div style="font-size:11.5px;color:var(--text-2);margin-top:2px" id="featuredPermMeta">永久保存 · 共 2 项重要资料</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px">
+          <div style="font-size:11.5px;color:var(--text-3);display:flex;align-items:center">左拉到底红条铺满即删 · 右拉到底直接永久保存</div>
+          <button id="quickDemoSwipeBtn" style="margin-left:auto;border:1px solid var(--border-glow);background:var(--accent-soft);color:var(--text-1);border-radius:999px;padding:7px 15px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all 0.2s ease">演示滑动</button>
+        </div>
+      </div>
+
+      <!-- Bottom-Right: Fanned Swipe Stack -->
+      <div class="fanned-stage" id="fannedStage"></div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      /* =====================================================================
+       * 1. CLEAN MONOCHROME SINGLE-LAYER GEOMETRIC VECTOR ICONS
+       *    (Uniform 1.85px precision stroke, single crisp tone — ZERO fake 3D layers!)
+       * ===================================================================== */
+      const RICH_ICONS = {
+        'doc-duotone': (size = 21) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3.2"/>
+            <line x1="8.5" y1="8.5" x2="15.5" y2="8.5"/>
+            <line x1="8.5" y1="12.5" x2="15.5" y2="12.5"/>
+            <line x1="8.5" y1="16.5" x2="12.5" y2="16.5"/>
+          </svg>`,
+
+        'file-duotone': (size = 21) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.6.8l1.4 1.9a1 1 0 0 0 .8.4H18a2 2 0 0 1 2 2Z"/>
+            <line x1="9" y1="13.5" x2="15" y2="13.5"/>
+          </svg>`,
+
+        'link-duotone': (size = 21) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>`,
+
+        'code-duotone': (size = 21) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>`,
+
+        'save-duotone': (size = 21) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          </svg>`,
+
+        'img-duotone': (size = 21) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.12 0L6 19"/>
+          </svg>`,
+
+        'white-vault': (size = 19) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          </svg>`,
+
+        'white-trash': (size = 19) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 1 2 1 2 2v2"/>
+            <line x1="10" y1="11" x2="10" y2="17"/>
+            <line x1="14" y1="11" x2="14" y2="17"/>
+          </svg>`,
+
+        // Clean Geometric Dock & UI Chrome Icons
+        'dock-chat': () => `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="9" cy="11.5" r="1" fill="currentColor"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/></svg>`,
+        'dock-qr': () => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6.5" height="6.5" rx="1.5"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1.5"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1.5"/><path d="M14.5 14.5h3v3h-3z"/><path d="M21 14.5v3"/><path d="M14.5 21h6.5"/></svg>`,
+        'dock-link': () => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+        'dock-img': () => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.12 0L6 19"/></svg>`,
+        'dock-folder': () => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.8a2 2 0 0 1-1.7-.9L9.6 3.8A2 2 0 0 0 8 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`,
+        'search': () => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>`,
+        'plus': () => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+        'dots': () => `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>`,
+        'sun': () => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+        'moon': () => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+        'chart': () => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="4.5" height="9" rx="1.5" fill="#60a5fa"/><rect x="9.75" y="4" width="4.5" height="17" rx="1.5" fill="#8b5cf6"/><rect x="16.5" y="8" width="4.5" height="13" rx="1.5" fill="#38bdf8"/></svg>`,
+        'trash-line': () => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+        'check-white': () => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+        'lock-amber': () => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="3" fill="#fb923c"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        'later': () => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`,
+        'pin-up': (size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>`,
+        'grip': () => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/></svg>`,
+        'send-up': (size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>`,
+        'help': () => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 0.9c0 1.7-2.5 2.2-2.5 3.7"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>`,
+        'copy-line': () => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+        'bookmark-line': () => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+        'cloud-up': () => `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>`
+      };
+
+      const PHOTO_SCENIC = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="65%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient>
+            <linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#172554"/></linearGradient>
+          </defs>
+          <rect width="600" height="230" fill="url(#s)"/>
+          <polygon points="80,230 295,58 500,230" fill="#cbd5e1"/>
+          <polygon points="295,58 390,230 210,230" fill="#f8fafc"/>
+          <polygon points="-20,230 140,138 280,230" fill="#1e293b"/>
+          <polygon points="360,230 510,132 640,230" fill="#0f172a"/>
+          <rect y="230" width="600" height="130" fill="url(#l)"/>
+          <ellipse cx="295" cy="264" rx="140" ry="11" fill="#fff" opacity="0.2"/>
+        </svg>
+      `);
+
+      /* =====================================================================
+       * 2. STATE & REALISTIC SEED DATA ("永久保存" COPYWRITING!)
+       * ===================================================================== */
+      const STORAGE_KEY = 'fluxdrop_squircle_v4';
+
+      function seedData() {
+        return [
+          { id: 's1', type: 'text', title: '会议纪要', content: '确认单层几何图标规范、Apple Squircle 连续曲率与滑动交互。', timeLabel: '今天 15:30', ttlDays: 2, expired: false, saved: false, topped: true, sizeMB: 0.4 },
+          { id: 's2', type: 'link', title: '项目链接', content: 'https://developer.apple.com/design/human-interface-guidelines', timeLabel: '今天 14:20', ttlDays: 7, expired: false, saved: false, topped: false, sizeMB: 0.2 },
+          { id: 's3', type: 'image', title: '风景照片', content: '高清雪山湖泊构图参考原片', imageUrl: PHOTO_SCENIC, timeLabel: '今天 13:10', ttlDays: 30, expired: false, saved: false, topped: false, sizeMB: 8.6 },
+          { id: 's4', type: 'file', title: '设计稿.zip', content: 'UI 图标资源包与超椭圆组件切图', timeLabel: '昨天 18:45', ttlDays: 14, expired: false, saved: false, topped: false, sizeMB: 24.5 },
+          { id: 's5', type: 'code', title: '取件码：5827', codeValue: '5827', content: '南区丰巢 04 号柜 · 取件码 5827', timeLabel: '昨天 16:10', ttlDays: 1, expired: false, saved: false, topped: false, sizeMB: 0.1 },
+          { id: 's6', type: 'file', title: '项目方案.pdf', content: '年度核心架构与视觉规范定稿，已设为永久保存', timeLabel: '长期有效', ttlDays: null, expired: false, saved: true, topped: false, sizeMB: 15.8 },
+          { id: 's7', type: 'text', title: '常用开票抬头与税号', content: '星际极光科技有限公司 · 91310115MA1K4X928U', timeLabel: '长期有效', ttlDays: null, expired: false, saved: true, topped: false, sizeMB: 0.2 },
+          { id: 's8', type: 'file', title: '临时导出录屏_raw.mp4', content: '超过保质期的临时大体积视频文件', timeLabel: '4天前', ttlDays: 0, expired: true, saved: false, topped: false, sizeMB: 186.0 }
+        ];
+      }
+
+      const PERIOD_DATA = {
+        '7d':  { pct: 48, used: 480, bars: [34, 28, 22, 16] },
+        '30d': { pct: 72, used: 720, bars: [28, 32, 26, 14] },
+        '90d': { pct: 81, used: 810, bars: [22, 36, 28, 14] }
+      };
+
+      const state = {
+        theme: 'dark',
+        items: (() => {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length) return p; }
+          } catch {}
+          return seedData();
+        })(),
+        filter: 'all',
+        search: '',
+        period: '30d',
+        openDrawerCardId: null, // supports clicking "..." to keep solid swipe block open!
+        composeType: 'text',
+        composeTtl: 7,
+        composeSaved: false,
+        newIds: new Set(),
+        stackSkipped: new Set(),
+        islandTimer: null,
+        lastDeleted: null,
+        undoTimer: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s = '') => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items)); } catch {} };
+
+      function formatSize(mb) {
+        if (!mb || mb <= 0.001) return '0 MB';
+        if (mb >= 1024) return (mb / 1024).toFixed(1) + ' GB';
+        return mb < 0.1 ? Math.max(1, Math.round(mb * 1024)) + ' KB' : mb.toFixed(1) + ' MB';
+      }
+
+      /* =====================================================================
+       * 3. COUNT-UP TELEMETRY ENGINE
+       * ===================================================================== */
+      const rafMap = new WeakMap();
+      function countUp(el, target, fmt, duration = 780) {
+        if (!el) return;
+        if (rafMap.get(el)) cancelAnimationFrame(rafMap.get(el));
+        const start = Number(el.dataset.val || 0);
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          const ease = 1 - Math.pow(1 - p, 3);
+          const cur = start + (target - start) * ease;
+          el.textContent = fmt(cur);
+          if (p < 1) rafMap.set(el, requestAnimationFrame(step));
+          else { el.dataset.val = String(target); el.textContent = fmt(target); }
+        }
+        rafMap.set(el, requestAnimationFrame(step));
+      }
+
+      function toastIsland(text) {
+        const island = $('dynamicIsland');
+        const bar = $('statusBar');
+        $('islandInner').innerHTML = `<span style="width:18px;height:18px;border-radius:99px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);display:inline-flex;align-items:center;justify-content:center">${RICH_ICONS['check-white']()}</span><span>${esc(text)}</span>`;
+        island.classList.add('expanded');
+        bar.classList.add('hidden-island');
+        clearTimeout(state.islandTimer);
+        state.islandTimer = setTimeout(() => {
+          island.classList.remove('expanded');
+          bar.classList.remove('hidden-island');
+        }, 2100);
+      }
+
+      /* =====================================================================
+       * 4. ITEM VISUAL MAPPER & CRUD
+       * ===================================================================== */
+      function itemTileConfig(item, iconSize = 25) {
+        if (item.saved) {
+          return { bg: 'var(--tile-save)', svg: RICH_ICONS['save-duotone'](iconSize) };
+        }
+        switch (item.type) {
+          case 'text':  return { bg: 'var(--tile-doc)',  svg: RICH_ICONS['doc-duotone'](iconSize) };
+          case 'link':  return { bg: 'var(--tile-link)', svg: RICH_ICONS['link-duotone'](iconSize) };
+          case 'code':  return { bg: 'var(--tile-code)', svg: RICH_ICONS['code-duotone'](iconSize) };
+          case 'file':  return { bg: 'var(--tile-file)', svg: RICH_ICONS['file-duotone'](iconSize) };
+          case 'image': return { bg: 'var(--tile-doc)',  svg: RICH_ICONS['img-duotone'](iconSize) };
+          default:      return { bg: 'var(--tile-doc)',  svg: RICH_ICONS['doc-duotone'](iconSize) };
+        }
+      }
+
+      function animateFlipReorder(mutateFn) {
+        const listBox = $('cardsList');
+        const firstTops = new Map();
+        listBox.querySelectorAll('.swipe-track').forEach(el => {
+          firstTops.set(el.dataset.id, el.getBoundingClientRect().top);
+        });
+
+        mutateFn();
+        save();
+        renderAll(false);
+
+        const nextTracks = listBox.querySelectorAll('.swipe-track');
+        nextTracks.forEach(el => {
+          const prevY = firstTops.get(el.dataset.id);
+          if (prevY === undefined) return;
+          const dy = prevY - el.getBoundingClientRect().top;
+          if (Math.abs(dy) > 0.5) {
+            el.style.transition = 'none';
+            el.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+          }
+        });
+        void listBox.offsetHeight;
+        nextTracks.forEach(el => {
+          if (!el.style.transform) return;
+          el.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
+          el.style.transform = 'translate3d(0, 0, 0)';
+          setTimeout(() => { el.style.transition = ''; el.style.transform = ''; }, 380);
+        });
+      }
+
+      function toggleTopItem(id) {
+        const idx = state.items.findIndex(x => x.id === id);
+        if (idx < 0) return;
+        const it = state.items[idx];
+        const nextTopped = !it.topped;
+        state.openDrawerCardId = null;
+
+        animateFlipReorder(() => {
+          it.topped = nextTopped;
+          state.items.splice(idx, 1);
+          if (nextTopped) {
+            state.items.unshift(it);
+          } else {
+            const firstNonTop = state.items.findIndex(x => !x.topped);
+            if (firstNonTop < 0) state.items.push(it);
+            else state.items.splice(firstNonTop, 0, it);
+          }
+        });
+
+        if (nextTopped) $('feedScroll').scrollTo({ top: 0, behavior: 'smooth' });
+        toastIsland(nextTopped ? '已置顶至列表顶部' : '已取消置顶');
+      }
+
+      function togglePermanentSave(id) {
+        const it = state.items.find(x => x.id === id);
+        if (!it) return;
+        it.saved = !it.saved;
+        it.expired = false;
+        it.ttlDays = it.saved ? null : 7;
+        state.openDrawerCardId = null;
+        save();
+        renderAll(false);
+        toastIsland(it.saved ? '已设为永久保存' : '已恢复为 7 天保质期');
+      }
+
+      function showUndoSnackbar(title) {
+        const bar = $('undoSnackbar');
+        const screen = $('phoneScreen');
+        const timerLine = $('undoTimerBar');
+        $('undoMsgText').textContent = `已删除「${title.slice(0, 12)}${title.length > 12 ? '…' : ''}」`;
+
+        clearTimeout(state.undoTimer);
+        bar.classList.remove('visible');
+        timerLine.style.animation = 'none';
+        void timerLine.offsetWidth;
+        timerLine.style.animation = '';
+
+        bar.classList.add('visible');
+        screen.classList.add('undo-open');
+
+        // Auto-dismiss after exactly 5 seconds
+        state.undoTimer = setTimeout(() => {
+          hideUndoSnackbar();
+          state.lastDeleted = null;
+        }, 5000);
+      }
+
+      function hideUndoSnackbar() {
+        clearTimeout(state.undoTimer);
+        $('undoSnackbar').classList.remove('visible');
+        $('phoneScreen').classList.remove('undo-open');
+      }
+
+      function undoLastDelete() {
+        if (!state.lastDeleted) return;
+        const { item, index } = state.lastDeleted;
+        state.lastDeleted = null;
+        hideUndoSnackbar();
+
+        // Capture existing sibling positions BEFORE restoring for smooth downward FLIP
+        const feedBox = $('feedScroll');
+        const firstTops = new Map();
+        feedBox.querySelectorAll('.swipe-track').forEach(el => {
+          firstTops.set(el.dataset.id, el.getBoundingClientRect().top);
+        });
+
+        const insertIdx = Math.min(Math.max(0, index), state.items.length);
+        state.items.splice(insertIdx, 0, item);
+        state.newIds.add(item.id);
+        setTimeout(() => state.newIds.delete(item.id), 450);
+        save();
+        renderAll(false);
+
+        // Animate siblings smoothly gliding down to make room
+        const tracks = feedBox.querySelectorAll('.swipe-track');
+        tracks.forEach(el => {
+          if (el.dataset.id === item.id) return;
+          const oldTop = firstTops.get(el.dataset.id);
+          if (oldTop === undefined) return;
+          const dy = oldTop - el.getBoundingClientRect().top;
+          if (Math.abs(dy) > 0.5) {
+            el.style.transition = 'none';
+            el.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+          }
+        });
+        void feedBox.offsetHeight;
+        tracks.forEach(el => {
+          if (el.dataset.id === item.id || !el.style.transform) return;
+          el.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
+          el.style.transform = 'translate3d(0, 0, 0)';
+          setTimeout(() => {
+            el.style.transition = '';
+            el.style.transform = '';
+          }, 360);
+        });
+      }
+
+      function executeFlipRemove(id, trackEl) {
+        const idx = state.items.findIndex(x => x.id === id);
+        if (idx < 0) return;
+        const removedItem = { ...state.items[idx] };
+        state.lastDeleted = { item: removedItem, index: idx };
+        state.openDrawerCardId = null;
+
+        const feedBox = $('feedScroll');
+        if (trackEl && feedBox.contains(trackEl)) {
+          // 1. First: record top Y of all remaining sibling cards
+          const siblings = Array.from(feedBox.querySelectorAll('.swipe-track')).filter(el => el !== trackEl);
+          const firstTops = new Map();
+          siblings.forEach(el => firstTops.set(el, el.getBoundingClientRect().top));
+
+          // 2. Mutate state & remove ONLY the deleted DOM node (no full-feed wipe!)
+          trackEl.remove();
+          state.items.splice(idx, 1);
+          save();
+          renderFilters();
+          renderDashboard(false);
+          renderFannedStack();
+
+          if (siblings.length === 0) {
+            renderFeed();
+          } else {
+            // 3. Invert: apply inverse translate3d on GPU
+            siblings.forEach(el => {
+              const dy = firstTops.get(el) - el.getBoundingClientRect().top;
+              if (Math.abs(dy) > 0.5) {
+                el.style.transition = 'none';
+                el.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+              }
+            });
+            void feedBox.offsetHeight;
+
+            // 4. Play: glide remaining items smoothly upward at 120fps!
+            siblings.forEach(el => {
+              if (!el.style.transform) return;
+              el.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
+              el.style.transform = 'translate3d(0, 0, 0)';
+              setTimeout(() => {
+                el.style.transition = '';
+                el.style.transform = '';
+              }, 360);
+            });
+          }
+        } else {
+          state.items.splice(idx, 1);
+          save();
+          renderAll(false);
+        }
+
+        showUndoSnackbar(removedItem.title);
+      }
+
+      function deleteItem(id, trackEl = null, startX = null, startVel = -420) {
+        state.openDrawerCardId = null;
+        if (trackEl) {
+          const cardEl = trackEl.querySelector('.memo-card');
+          const delBtn = trackEl.querySelector('.swipe-solid-del');
+          const rowW = trackEl.offsetWidth || 346;
+          if (cardEl && delBtn) {
+            delBtn.classList.add('active-side', 'past-half');
+            const from = startX !== null ? startX : -86;
+            runCardSpring(
+              cardEl,
+              from,
+              -rowW - 14,
+              Math.min(-360, startVel),
+              (x) => { cardEl.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`; },
+              () => executeFlipRemove(id, trackEl)
+            );
+            return;
+          }
+        }
+        executeFlipRemove(id, trackEl);
+      }
+
+      function addNewMemo(partial, msg = '已存入闪存舱') {
+        const id = partial.id || ('m-' + Date.now() + Math.random().toString(36).slice(2, 5));
+        const d = new Date();
+        const timeStr = `今天 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+        const item = {
+          id, type: 'text', title: '新备忘', content: '', timeLabel: timeStr,
+          ttlDays: 7, expired: false, saved: false, topped: false, sizeMB: 0.3, ...partial
+        };
+        if (item.topped) {
+          state.items.unshift(item);
+        } else {
+          const firstNormal = state.items.findIndex(x => !x.topped);
+          if (firstNormal < 0) state.items.push(item);
+          else state.items.splice(firstNormal, 0, item);
+        }
+        state.newIds.add(id);
+        setTimeout(() => state.newIds.delete(id), 650);
+        save();
+        renderAll(false);
+        $('feedScroll').scrollTo({ top: 0, behavior: 'smooth' });
+        toastIsland(msg);
+      }
+
+      /* =====================================================================
+       * 5. 120FPS PURE-GPU CONTINUOUS VISCOUS SWIPE ENGINE (ZERO JANK!)
+       * ===================================================================== */
+      const cardSprings = new WeakMap();
+
+      function runCardSpring(cardEl, fromX, toX, initialVelocity, onUpdate, onComplete) {
+        const prev = cardSprings.get(cardEl);
+        if (prev) cancelAnimationFrame(prev);
+
+        let x = fromX;
+        let v = initialVelocity;
+        // Critically-damped Apple UISpringTimingParameters (zeta ~ 0.95 -> silky, zero wobble!)
+        const stiffness = 440;
+        const damping = 40;
+        let lastTime = performance.now();
+
+        function step(now) {
+          const dt = Math.min(0.024, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+
+          const force = -stiffness * (x - toX) - damping * v;
+          v += force * dt;
+          x += v * dt;
+
+          onUpdate(x);
+
+          if (Math.abs(x - toX) < 0.5 && Math.abs(v) < 10) {
+            onUpdate(toX);
+            cardSprings.delete(cardEl);
+            if (onComplete) onComplete();
+            return;
+          }
+          cardSprings.set(cardEl, requestAnimationFrame(step));
+        }
+        cardSprings.set(cardEl, requestAnimationFrame(step));
+      }
+
+      function closeCardContextMenu() {
+        $('cardContextBackdrop').classList.remove('open');
+      }
+
+      function openCardContextMenu(item, trackEl) {
+        const backdrop = $('cardContextBackdrop');
+        const sheet = $('cardContextSheet');
+        const screenRect = $('phoneScreen').getBoundingClientRect();
+        const cardRect = trackEl.getBoundingClientRect();
+
+        sheet.innerHTML = `
+          <div class="ctx-menu-head">${esc(item.title)}</div>
+          <button type="button" class="ctx-menu-item" data-ctx="top">
+            <span>${item.topped ? '取消置顶' : '置顶到顶部'}</span>
+            <span style="display:flex;color:var(--accent)">${RICH_ICONS['pin-up'](15)}</span>
+          </button>
+          <button type="button" class="ctx-menu-item" data-ctx="save">
+            <span>${item.saved ? '取消永久保存' : '设为永久保存'}</span>
+            <span style="display:flex;color:#f59e0b">${RICH_ICONS['bookmark-line']()}</span>
+          </button>
+          <button type="button" class="ctx-menu-item" data-ctx="copy">
+            <span>复制内容</span>
+            <span style="display:flex;color:var(--text-2)">${RICH_ICONS['copy-line']()}</span>
+          </button>
+          <button type="button" class="ctx-menu-item danger" data-ctx="del">
+            <span>删除此项</span>
+            <span style="display:flex">${RICH_ICONS['trash-line']()}</span>
+          </button>
+        `;
+
+        // Position menu cleanly below or above card within iPhone screen bounds
+        const menuW = 208;
+        const menuH = 212;
+        const relLeft = Math.max(18, Math.min(screenRect.width - menuW - 18, (cardRect.left - screenRect.left) + (cardRect.width - menuW) * 0.5));
+        const spaceBelow = screenRect.bottom - cardRect.bottom;
+        let relTop;
+        if (spaceBelow >= menuH + 24) {
+          relTop = (cardRect.bottom - screenRect.top) + 8;
+          sheet.style.transformOrigin = 'top center';
+        } else {
+          relTop = Math.max(54, (cardRect.top - screenRect.top) - menuH - 8);
+          sheet.style.transformOrigin = 'bottom center';
+        }
+        sheet.style.left = `${relLeft.toFixed(0)}px`;
+        sheet.style.top = `${relTop.toFixed(0)}px`;
+
+        sheet.querySelector('[data-ctx="top"]').onclick = (e) => {
+          e.stopPropagation();
+          closeCardContextMenu();
+          toggleTopItem(item.id);
+        };
+        sheet.querySelector('[data-ctx="save"]').onclick = (e) => {
+          e.stopPropagation();
+          closeCardContextMenu();
+          togglePermanentSave(item.id);
+        };
+        sheet.querySelector('[data-ctx="copy"]').onclick = (e) => {
+          e.stopPropagation();
+          closeCardContextMenu();
+          navigator.clipboard?.writeText(item.codeValue || item.content).catch(() => {});
+          toastIsland('已复制到剪贴板');
+        };
+        sheet.querySelector('[data-ctx="del"]').onclick = (e) => {
+          e.stopPropagation();
+          closeCardContextMenu();
+          deleteItem(item.id, trackEl);
+        };
+
+        backdrop.classList.add('open');
+        navigator.vibrate?.(14);
+      }
+
+      // Shared 120fps Drag-to-Reorder Engine: Card follows pointer & parts neighboring cards to open a landing slot!
+      function createReorderSession(trackEl) {
+        let active = false;
+        let sx = 0, sy = 0;
+        let lastClientX = 0, lastClientY = 0;
+        let baseScroll = 0;
+        let tracks = [];
+        let slotTops = [];
+        let cardH = 70;
+        let slotStep = 80;
+        let fromIdx = 0;
+        let targetIdx = 0;
+        let placeholderEl = null;
+        let autoScrollRaf = null;
+
+        const updatePositionAndSlots = () => {
+          if (!active) return;
+          const scroller = $('feedScroll');
+          const scrollDelta = scroller.scrollTop - baseScroll;
+          const totalDy = (lastClientY - sy) + scrollDelta;
+          const dampedDx = Math.max(-16, Math.min(16, (lastClientX - sx) * 0.16));
+
+          // Move dragged card 1:1 vertically with slight tactile horizontal freedom
+          trackEl.style.transform = `translate3d(${dampedDx.toFixed(1)}px, ${totalDy.toFixed(1)}px, 0) scale(1.03)`;
+
+          // Determine target slot when card is dragged between two cards (with hysteresis for zero flicker)
+          const floatSlot = fromIdx + (totalDy / slotStep);
+          let nextTarget = targetIdx;
+          if (floatSlot > targetIdx + 0.44) {
+            nextTarget = Math.min(tracks.length - 1, Math.floor(floatSlot + 0.56));
+          } else if (floatSlot < targetIdx - 0.44) {
+            nextTarget = Math.max(0, Math.ceil(floatSlot - 0.56));
+          }
+
+          if (nextTarget !== targetIdx) {
+            targetIdx = nextTarget;
+            navigator.vibrate?.(8);
+            if (placeholderEl) {
+              placeholderEl.style.top = `${slotTops[targetIdx]}px`;
+            }
+            tracks.forEach((sib, idx) => {
+              if (idx === fromIdx) return;
+              let shift = 0;
+              if (fromIdx < targetIdx && idx > fromIdx && idx <= targetIdx) {
+                shift = -slotStep;
+              } else if (fromIdx > targetIdx && idx < fromIdx && idx >= targetIdx) {
+                shift = slotStep;
+              }
+              sib.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+              sib.style.transform = shift ? `translate3d(0, ${shift.toFixed(1)}px, 0)` : 'translate3d(0, 0, 0)';
+            });
+          }
+        };
+
+        const tickAutoScroll = () => {
+          if (!active) return;
+          const scroller = $('feedScroll');
+          const sRect = scroller.getBoundingClientRect();
+          let scrolled = false;
+          if (lastClientY < sRect.top + 52 && scroller.scrollTop > 0) {
+            scroller.scrollTop -= 5.5;
+            scrolled = true;
+          } else if (lastClientY > sRect.bottom - 52 && scroller.scrollTop < scroller.scrollHeight - scroller.clientHeight) {
+            scroller.scrollTop += 5.5;
+            scrolled = true;
+          }
+          if (scrolled) updatePositionAndSlots();
+          autoScrollRaf = requestAnimationFrame(tickAutoScroll);
+        };
+
+        return {
+          start(startX, startY) {
+            state.openDrawerCardId = null;
+            document.querySelectorAll('.memo-card').forEach(c => { c.style.transform = 'translate3d(0,0,0)'; });
+            document.querySelectorAll('.swipe-solid-btn').forEach(b => b.classList.remove('active-side'));
+
+            const listEl = $('cardsList');
+            const scroller = $('feedScroll');
+            tracks = Array.from(listEl.querySelectorAll('.swipe-track'));
+            fromIdx = tracks.indexOf(trackEl);
+            if (fromIdx < 0 || tracks.length < 2) return false;
+
+            sx = startX; sy = startY;
+            lastClientX = startX; lastClientY = startY;
+            baseScroll = scroller.scrollTop;
+            targetIdx = fromIdx;
+
+            slotTops = tracks.map(el => el.offsetTop);
+            cardH = trackEl.offsetHeight || 70;
+            slotStep = tracks.length >= 2 ? (Math.abs(slotTops[1] - slotTops[0]) || (cardH + 10)) : (cardH + 10);
+
+            placeholderEl = listEl.querySelector('.reorder-slot-placeholder');
+            if (!placeholderEl) {
+              placeholderEl = document.createElement('div');
+              placeholderEl.className = 'reorder-slot-placeholder';
+              listEl.appendChild(placeholderEl);
+            }
+            placeholderEl.style.height = `${cardH}px`;
+            placeholderEl.style.top = `${slotTops[fromIdx]}px`;
+            requestAnimationFrame(() => placeholderEl?.classList.add('active'));
+
+            active = true;
+            trackEl.classList.remove('hold-armed');
+            trackEl.classList.add('reordering-active', 'is-dragging');
+            trackEl.style.transform = 'translate3d(0, 0, 0) scale(1.03)';
+            navigator.vibrate?.(12);
+            cancelAnimationFrame(autoScrollRaf);
+            autoScrollRaf = requestAnimationFrame(tickAutoScroll);
+            return true;
+          },
+
+          move(clientX, clientY) {
+            if (!active) return;
+            lastClientX = clientX;
+            lastClientY = clientY;
+            updatePositionAndSlots();
+          },
+
+          finish(cancelled = false) {
+            if (!active) return;
+            active = false;
+            cancelAnimationFrame(autoScrollRaf);
+            placeholderEl?.classList.remove('active');
+
+            const finalTarget = cancelled ? fromIdx : targetIdx;
+            const settleDy = slotTops[finalTarget] - slotTops[fromIdx];
+
+            // Glide card smoothly into the vacated slot before committing DOM order!
+            trackEl.style.transition = 'transform 0.20s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.20s ease';
+            trackEl.style.transform = `translate3d(0, ${settleDy.toFixed(1)}px, 0) scale(1)`;
+
+            setTimeout(() => {
+              trackEl.classList.remove('reordering-active', 'is-dragging');
+              trackEl.style.transition = '';
+              trackEl.style.transform = '';
+              tracks.forEach(el => {
+                el.style.transition = '';
+                el.style.transform = '';
+              });
+
+              if (!cancelled && finalTarget !== fromIdx && fromIdx >= 0 && finalTarget >= 0) {
+                const visibleIds = tracks.map(el => el.dataset.id);
+                const movedId = visibleIds[fromIdx];
+                const targetId = visibleIds[finalTarget];
+                const fromGlobal = state.items.findIndex(x => x.id === movedId);
+                const toGlobal = state.items.findIndex(x => x.id === targetId);
+                if (fromGlobal >= 0 && toGlobal >= 0) {
+                  const [movedObj] = state.items.splice(fromGlobal, 1);
+                  state.items.splice(toGlobal, 0, movedObj);
+                  const prevItem = state.items[toGlobal - 1];
+                  const nextItem = state.items[toGlobal + 1];
+                  if (nextItem && nextItem.topped) movedObj.topped = true;
+                  else if (prevItem && !prevItem.topped) movedObj.topped = false;
+
+                  save();
+                  renderAll(false);
+                  toastIsland('已调整卡片位置');
+                }
+              }
+            }, 205);
+          }
+        };
+      }
+
+      // Block iOS Safari text selection magnifier / blue handles anywhere outside inputs
+      document.addEventListener('selectstart', (e) => {
+        if (!e.target.closest('input, textarea, [contenteditable="true"]')) {
+          e.preventDefault();
+        }
+      });
+
+      // Instant 0ms Drag-to-Reorder on Right Grip Handle ("=") — Supports both iOS Touch & Desktop Mouse!
+      function bindGripReorder(gripBtn, trackEl) {
+        const session = createReorderSession(trackEl);
+        let draggingGrip = false;
+
+        // 1) Native iOS Touch Channel (immune to Safari pointercancel!)
+        gripBtn.addEventListener('touchstart', (e) => {
+          const t = e.touches[0];
+          if (!t) return;
+          e.preventDefault();
+          e.stopPropagation();
+          window.getSelection?.()?.removeAllRanges?.();
+          if (session.start(t.clientX, t.clientY)) {
+            draggingGrip = true;
+          }
+        }, { passive: false });
+
+        gripBtn.addEventListener('touchmove', (e) => {
+          if (!draggingGrip) return;
+          const t = e.touches[0];
+          if (!t) return;
+          e.preventDefault();
+          session.move(t.clientX, t.clientY);
+        }, { passive: false });
+
+        const endTouchGrip = (e) => {
+          if (!draggingGrip) return;
+          draggingGrip = false;
+          session.finish(e.type === 'touchcancel');
+        };
+        gripBtn.addEventListener('touchend', endTouchGrip);
+        gripBtn.addEventListener('touchcancel', endTouchGrip);
+
+        // 2) Desktop Mouse / Pen Pointer Channel
+        gripBtn.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch') return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (session.start(e.clientX, e.clientY)) {
+            draggingGrip = true;
+            gripBtn.setPointerCapture(e.pointerId);
+          }
+        });
+        gripBtn.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch' || !draggingGrip) return;
+          e.preventDefault();
+          session.move(e.clientX, e.clientY);
+        });
+        const endMouseGrip = (e) => {
+          if (e.pointerType === 'touch' || !draggingGrip) return;
+          draggingGrip = false;
+          session.finish(e.type === 'pointercancel');
+        };
+        gripBtn.addEventListener('pointerup', endMouseGrip);
+        gripBtn.addEventListener('pointercancel', endMouseGrip);
+      }
+
+      // Unified Card Gestures (Separate iOS Touch & Desktop Mouse channels for 0% Safari pointercancel interference!):
+      // 1) Right Swipe = ONLY 永久保存 | Left Swipe = ONLY 删除
+      // 2) Long-Press stationary + release = 置顶 / 取消置顶
+      // 3) Long-Press + move up/down during hold = Drag-to-Reorder (cancels 置顶!)
+      function bindCardSwipeAndLongPress(cardEl, trackEl, saveBtn, delBtn, item) {
+        const reorderSession = createReorderSession(trackEl);
+        let sx = 0, sy = 0, baseOffset = 0, currentX = 0, rawX = 0;
+        let startScrollTop = 0;
+        let cachedRowW = 346;
+        let lastMoveX = 0, lastMoveY = 0, lastMoveTime = 0, velocityX = 0, velocityY = 0;
+        let dragging = false, axis = null, activeSide = 0;
+        let holdTimer = null;
+        let holdArmed = false;
+        let reordering = false;
+
+        const setCardX = (x) => {
+          currentX = x;
+          cardEl.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+
+          const nextSide = x < -0.5 ? -1 : (x > 0.5 ? 1 : 0);
+          if (nextSide !== activeSide) {
+            activeSide = nextSide;
+            delBtn.classList.toggle('active-side', nextSide === -1);
+            saveBtn.classList.toggle('active-side', nextSide === 1);
+          }
+        };
+
+        if (state.openDrawerCardId === item.id) {
+          setCardX(-92);
+        } else if (state.openDrawerCardId === item.id + ':save') {
+          setCardX(96);
+        }
+
+        const startGesture = (clientX, clientY) => {
+          window.getSelection?.()?.removeAllRanges?.();
+          const running = cardSprings.get(cardEl);
+          if (running) {
+            cancelAnimationFrame(running);
+            cardSprings.delete(cardEl);
+          }
+          cachedRowW = trackEl.offsetWidth || 346;
+          trackEl.classList.add('is-dragging');
+
+          sx = clientX; sy = clientY;
+          startScrollTop = $('feedScroll').scrollTop;
+          baseOffset = currentX;
+          rawX = baseOffset;
+          lastMoveX = clientX; lastMoveY = clientY;
+          lastMoveTime = performance.now();
+          velocityX = 0; velocityY = 0;
+          dragging = true; axis = null;
+          holdArmed = false; reordering = false;
+
+          // Hold 260ms stationary -> Arm Long-Press (Release = 置顶, Move Up/Down = 拖拽排序!)
+          clearTimeout(holdTimer);
+          if (Math.abs(currentX) < 3) {
+            holdTimer = setTimeout(() => {
+              if (dragging && !axis && !reordering) {
+                window.getSelection?.()?.removeAllRanges?.();
+                holdArmed = true;
+                setCardX(0);
+                trackEl.classList.add('hold-armed');
+                navigator.vibrate?.(14);
+              }
+            }, 260);
+          }
+        };
+
+        const moveGesture = (clientX, clientY, isTouch, rawEvt) => {
+          if (!dragging) return;
+
+          if (reordering) {
+            if (rawEvt?.cancelable) rawEvt.preventDefault();
+            reorderSession.move(clientX, clientY);
+            return;
+          }
+
+          const mx = clientX - sx;
+          const my = clientY - sy;
+
+          // If user moves vertically DURING long-press -> Switch from 置顶 to Drag-to-Reorder!
+          if (holdArmed) {
+            if (rawEvt?.cancelable) rawEvt.preventDefault();
+            if (Math.abs(my) > 5 || Math.abs(mx) > 10) {
+              holdArmed = false;
+              trackEl.classList.remove('hold-armed');
+              if (reorderSession.start(sx, sy)) {
+                reordering = true;
+                reorderSession.move(clientX, clientY);
+              }
+            }
+            return;
+          }
+
+          if (!axis && (Math.abs(mx) > 7 || Math.abs(my) > 7)) {
+            clearTimeout(holdTimer);
+            axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+          }
+          if (!axis) return;
+
+          const now = performance.now();
+          const dt = Math.max(1, now - lastMoveTime);
+          velocityX = velocityX * 0.4 + (((clientX - lastMoveX) / dt) * 1000) * 0.6;
+          velocityY = velocityY * 0.4 + (((clientY - lastMoveY) / dt) * 1000) * 0.6;
+          lastMoveX = clientX; lastMoveY = clientY;
+          lastMoveTime = now;
+
+          if (axis === 'y') {
+            if (!isTouch) {
+              $('feedScroll').scrollTop = startScrollTop - my;
+            }
+            // On touch, let iOS Safari native 120Hz scroll run freely!
+            return;
+          }
+
+          if (rawEvt?.cancelable) rawEvt.preventDefault();
+          rawX = baseOffset + mx;
+          const sign = Math.sign(rawX);
+          const absRaw = Math.abs(rawX);
+          const dampedAbs = (absRaw * cachedRowW) / (cachedRowW + 0.16 * absRaw);
+          setCardX(sign * Math.min(cachedRowW, dampedAbs));
+        };
+
+        const endGesture = (cancelled, isTouch) => {
+          clearTimeout(holdTimer);
+          if (!dragging) return;
+          dragging = false;
+
+          if (reordering) {
+            reordering = false;
+            reorderSession.finish(cancelled);
+            return;
+          }
+
+          if (holdArmed) {
+            holdArmed = false;
+            trackEl.classList.remove('hold-armed', 'is-dragging');
+            if (!cancelled) {
+              toggleTopItem(item.id);
+            }
+            return;
+          }
+
+          trackEl.classList.remove('is-dragging');
+
+          if (axis === 'y') {
+            if (!isTouch && Math.abs(velocityY) > 120) {
+              let v = -velocityY * 0.45;
+              const scroller = $('feedScroll');
+              const coast = () => {
+                if (Math.abs(v) < 12) return;
+                scroller.scrollTop += v * 0.016;
+                v *= 0.91;
+                requestAnimationFrame(coast);
+              };
+              requestAnimationFrame(coast);
+            }
+            return;
+          }
+
+          const halfWidth = cachedRowW * 0.5;
+          if (currentX <= -halfWidth || (currentX < -78 && velocityX < -850)) {
+            deleteItem(item.id, trackEl, currentX, velocityX);
+          } else if (currentX >= halfWidth || (currentX > 78 && velocityX > 850)) {
+            state.openDrawerCardId = null;
+            runCardSpring(cardEl, currentX, 0, velocityX, setCardX, () => {
+              togglePermanentSave(item.id);
+            });
+          } else if (currentX < -42) {
+            state.openDrawerCardId = item.id;
+            runCardSpring(cardEl, currentX, -92, velocityX, setCardX);
+          } else if (currentX > 42) {
+            state.openDrawerCardId = item.id + ':save';
+            runCardSpring(cardEl, currentX, 96, velocityX, setCardX);
+          } else {
+            if (!cancelled && Math.abs(rawX - baseOffset) < 6 && !axis) {
+              if (state.openDrawerCardId) {
+                state.openDrawerCardId = null;
+              } else {
+                openDetailPage(item.id);
+                return;
+              }
+            }
+            state.openDrawerCardId = null;
+            runCardSpring(cardEl, currentX, 0, velocityX, setCardX);
+          }
+        };
+
+        // Prevent iOS long-press callout / context menu on touch; keep right-click menu on desktop
+        cardEl.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          if ('ontouchstart' in window && e.pointerType !== 'mouse') return;
+          clearTimeout(holdTimer);
+          dragging = false; holdArmed = false;
+          trackEl.classList.remove('is-dragging', 'hold-armed');
+          setCardX(0);
+          openCardContextMenu(item, trackEl);
+        });
+
+        // Channel A: Real iPhone / Mobile Touch Events (Zero pointercancel interruption!)
+        cardEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 1 || e.target.closest('button')) return;
+          const t = e.touches[0];
+          startGesture(t.clientX, t.clientY);
+        }, { passive: true });
+
+        cardEl.addEventListener('touchmove', (e) => {
+          if (!dragging) return;
+          const t = e.touches[0];
+          if (t) moveGesture(t.clientX, t.clientY, true, e);
+        }, { passive: false });
+
+        cardEl.addEventListener('touchend', (e) => {
+          if (!dragging) return;
+          // Suppress synthetic 300ms ghost click when we handled long-press or swipe
+          if ((holdArmed || reordering || axis === 'x') && e.cancelable) e.preventDefault();
+          endGesture(false, true);
+        }, { passive: false });
+
+        cardEl.addEventListener('touchcancel', () => {
+          endGesture(true, true);
+        });
+
+        // Channel B: Desktop Mouse / Pen Pointer Events
+        cardEl.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch' || e.button === 2 || e.target.closest('button')) return;
+          startGesture(e.clientX, e.clientY);
+          cardEl.setPointerCapture(e.pointerId);
+        });
+
+        cardEl.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          moveGesture(e.clientX, e.clientY, false, e);
+        });
+
+        const endPointer = (e) => {
+          if (e.pointerType === 'touch') return;
+          endGesture(e.type === 'pointercancel', false);
+        };
+        cardEl.addEventListener('pointerup', endPointer);
+        cardEl.addEventListener('pointercancel', endPointer);
+      }
+
+      function renderFilters() {
+        const defs = [
+          { id: 'all', label: '全部' },
+          { id: 'text', label: '文本' },
+          { id: 'link', label: '链接' },
+          { id: 'image', label: '图片' },
+          { id: 'file', label: '文件' },
+          { id: 'saved', label: '永久保存' }
+        ];
+        const row = $('filterRow');
+        row.innerHTML = '';
+        defs.forEach(d => {
+          const b = document.createElement('button');
+          b.className = 'f-pill' + (state.filter === d.id ? ' active' : '');
+          b.textContent = d.label;
+          b.onclick = () => { state.filter = d.id; renderFilters(); renderFeed(); };
+          row.appendChild(b);
+        });
+      }
+
+      function renderFeed() {
+        const q = state.search.trim().toLowerCase();
+        const list = state.items.filter(it => {
+          if (state.filter === 'text' && !(it.type === 'text' || it.type === 'code')) return false;
+          if (state.filter === 'link' && it.type !== 'link') return false;
+          if (state.filter === 'image' && it.type !== 'image') return false;
+          if (state.filter === 'file' && it.type !== 'file') return false;
+          if (state.filter === 'saved' && !it.saved) return false;
+          if (!q) return true;
+          return it.title.toLowerCase().includes(q) || (it.content || '').toLowerCase().includes(q);
+        });
+
+        const box = $('cardsList');
+        box.innerHTML = '';
+
+        if (!list.length) {
+          box.innerHTML = `<div style="text-align:center;padding:48px 20px;color:var(--text-3)">
+            <div style="display:flex;justify-content:center;margin-bottom:10px">${RICH_ICONS['file-duotone'](34)}</div>
+            <div style="font-size:14px;font-weight:600;color:var(--text-2)">当前分类暂无内容</div>
+          </div>`;
+          return;
+        }
+
+        list.forEach(item => {
+          const cfg = itemTileConfig(item, 25);
+          const track = document.createElement('div');
+          track.className = 'swipe-track hover-lift'
+            + (item.topped ? ' topped-card' : '')
+            + (state.newIds.has(item.id) ? ' entering' : '');
+          track.dataset.id = item.id;
+
+          const tileInner = (item.type === 'image' && item.imageUrl && !item.saved)
+            ? `<img src="${item.imageUrl}" alt="${esc(item.title)}" />`
+            : cfg.svg;
+
+          let subHtml = '';
+          if (item.saved) subHtml = `<span class="saved-tag">永久保存</span>`;
+          else if (item.expired) subHtml = `${esc(item.timeLabel)} · <span class="exp-tag">已过期</span>`;
+          else subHtml = `${esc(item.timeLabel)} · ${item.ttlDays}天后过期`;
+
+          const topBadge = item.topped
+            ? `<span class="top-pin-badge">${RICH_ICONS['pin-up'](10)}<span>置顶</span></span>`
+            : '';
+
+          track.innerHTML = `
+            <div class="swipe-actions-layer">
+              <button type="button" class="swipe-solid-btn swipe-solid-save">
+                <div class="swipe-btn-inner">
+                  <span>${RICH_ICONS['white-vault'](17)}</span>
+                  <span>${item.saved ? '取消保存' : '永久保存'}</span>
+                </div>
+              </button>
+              <button type="button" class="swipe-solid-btn swipe-solid-del">
+                <div class="swipe-btn-inner">
+                  <span>${RICH_ICONS['white-trash'](18)}</span>
+                  <span>删除</span>
+                </div>
+              </button>
+            </div>
+            <div class="memo-card" title="点击查看详情 · 长按松手置顶 · 长按上下移动拖拽排序">
+              <div class="icon-squircle squircle" style="background:${cfg.bg}">
+                ${tileInner}
+              </div>
+              <div class="memo-info">
+                <div style="display:flex;align-items:center;gap:6px;min-width:0">
+                  ${topBadge}
+                  <div class="memo-title">${esc(item.title)}</div>
+                </div>
+                <div class="memo-sub tabular">${subHtml}</div>
+              </div>
+              <div class="memo-right">
+                ${item.type === 'file' ? `<span style="font-size:10.5px;font-family:var(--font-mono);color:var(--text-3)" class="tabular">${formatSize(item.sizeMB)}</span>` : ''}
+                <button type="button" class="drag-grip" title="按住上下拖动调整位置">${RICH_ICONS['grip']()}</button>
+              </div>
+              <div class="hold-pin-cue">${RICH_ICONS['pin-up'](12)}<span>${item.topped ? '松手取消置顶 · 拖动排序' : '松手置顶 · 拖动排序'}</span></div>
+            </div>
+          `;
+
+          const cardEl = track.querySelector('.memo-card');
+          const saveBtn = track.querySelector('.swipe-solid-save');
+          const delBtn = track.querySelector('.swipe-solid-del');
+          const gripBtn = track.querySelector('.drag-grip');
+
+          saveBtn.onclick = (e) => { e.stopPropagation(); togglePermanentSave(item.id); };
+          delBtn.onclick = (e) => { e.stopPropagation(); deleteItem(item.id, track); };
+
+          bindGripReorder(gripBtn, track);
+          bindCardSwipeAndLongPress(cardEl, track, saveBtn, delBtn, item);
+          box.appendChild(track);
+        });
+      }
+
+      /* =====================================================================
+       * 6. RENDER SPACE DASHBOARD & RIGHT SHOWCASE PANELS
+       * ===================================================================== */
+      function renderDashboard(replay = false) {
+        const pBar = $('periodPills');
+        if (!pBar.children.length) {
+          [{id:'7d',l:'7天'},{id:'30d',l:'30天'},{id:'90d',l:'90天'}].forEach(p => {
+            const b = document.createElement('button');
+            b.className = 'period-pill';
+            b.dataset.pid = p.id;
+            b.textContent = p.l;
+            b.onclick = () => { state.period = p.id; renderDashboard(true); };
+            pBar.appendChild(b);
+          });
+        }
+        Array.from(pBar.children).forEach(b => b.classList.toggle('active', b.dataset.pid === state.period));
+
+        const expired = state.items.filter(x => x.expired && !x.saved);
+        const pInfo = PERIOD_DATA[state.period] || PERIOD_DATA['30d'];
+        const pct = expired.length === 0 ? Math.max(24, pInfo.pct - 24) : pInfo.pct;
+        const usedMB = expired.length === 0 ? Math.max(240, pInfo.used - 240) : pInfo.used;
+        const freeMB = 1000 - usedMB;
+
+        const circ = 295.31;
+        const arc = $('donutArc');
+        if (replay) {
+          $('countUpPct').dataset.val = '0';
+          arc.style.transition = 'none';
+          arc.style.strokeDashoffset = String(circ);
+          void arc.getBoundingClientRect();
+          arc.style.transition = 'stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+        }
+        arc.style.strokeDashoffset = String(circ * (1 - pct / 100));
+        countUp($('countUpPct'), pct, v => `${Math.round(v)}%`, 840);
+        countUp($('usedMbVal'), usedMB, v => `${Math.round(v)} MB`, 840);
+        countUp($('freeMbVal'), freeMB, v => `${Math.round(v)} MB`, 840);
+
+        const cats = [
+          { label: '文本', icon: RICH_ICONS['doc-duotone'](18), val: pInfo.bars[0], f: 'text' },
+          { label: '链接', icon: RICH_ICONS['link-duotone'](18), val: pInfo.bars[1], f: 'link' },
+          { label: '图片', icon: RICH_ICONS['img-duotone'](18), val: pInfo.bars[2], f: 'image' },
+          { label: '文件', icon: RICH_ICONS['file-duotone'](18), val: pInfo.bars[3], f: 'file' }
+        ];
+        const barBox = $('catBarList');
+        barBox.innerHTML = '';
+        cats.forEach(c => {
+          const r = document.createElement('div');
+          r.className = 'cat-bar-row';
+          r.innerHTML = `
+            <span class="cat-mini-icon squircle" style="background:var(--surface)">${c.icon}</span>
+            <span class="cat-name">${c.label}</span>
+            <div class="cat-track"><div class="cat-fill" style="width:${replay ? 0 : c.val}%"></div></div>
+            <span class="cat-pct tabular" data-val="${replay ? 0 : c.val}">0%</span>
+          `;
+          r.onclick = () => { state.filter = c.f; renderFilters(); renderFeed(); };
+          barBox.appendChild(r);
+          if (replay) {
+            requestAnimationFrame(() => { r.querySelector('.cat-fill').style.width = c.val + '%'; });
+          }
+          countUp(r.querySelector('.cat-pct'), c.val, v => `${Math.round(v)}%`, 760);
+        });
+
+        $('purgeBtnLabel').textContent = expired.length > 0
+          ? `一键清理（${expired.length} 项已过期）`
+          : '空间整洁 · 无过期冗余';
+
+        // Update Top-Right Permanent Save Showcase Card
+        const savedList = state.items.filter(x => x.saved);
+        const topSaved = savedList[0];
+        $('featuredPermTitle').textContent = topSaved ? topSaved.title : '暂无永久保存项';
+        $('featuredPermMeta').textContent = `永久保存 · 共 ${savedList.length} 项重要资料`;
+      }
+
+      function renderFannedStack() {
+        const stage = $('fannedStage');
+        stage.innerHTML = '';
+        const raw = state.items.filter(x => !x.saved && !state.stackSkipped.has(x.id));
+        const queue = [
+          ...raw.filter(x => x.id === 's3'),
+          ...raw.filter(x => x.id !== 's3')
+        ];
+
+        if (!queue.length) {
+          stage.innerHTML = `
+            <div class="fanned-card squircle-panel" style="inset:0;align-items:center;justify-content:center;text-align:center;gap:10px">
+              <div class="squircle" style="width:52px;height:52px;background:var(--tile-code);display:flex;align-items:center;justify-content:center">${RICH_ICONS['code-duotone'](28)}</div>
+              <div style="font-size:16px;font-weight:700">暂存卡片已全部整理</div>
+              <div style="font-size:12px;color:var(--text-2)">重要内容已永久保存，其余保持清爽</div>
+              <button id="reloadStackBtn" style="margin-top:4px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-1);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer">重新查看暂存卡片</button>
+            </div>`;
+          $('reloadStackBtn').onclick = () => { state.stackSkipped.clear(); renderFannedStack(); };
+          return;
+        }
+
+        queue.slice(0, 4).reverse().forEach(item => {
+          const idx = queue.findIndex(x => x.id === item.id);
+          const isTop = idx === 0;
+          const card = document.createElement('div');
+          card.className = 'fanned-card squircle-panel';
+          card.style.zIndex = String(20 - idx);
+          card.style.transform = `translate(${idx * 9}px, ${idx * 5}px) rotate(${idx * 2.2}deg) scale(${1 - idx * 0.035})`;
+          card.style.opacity = String(1 - idx * 0.13);
+
+          const cfg = itemTileConfig(item, 28);
+          const preview = (item.type === 'image' && item.imageUrl)
+            ? `<img src="${item.imageUrl}" style="width:100%;height:100%;object-fit:cover;display:block" />`
+            : `<div style="padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+                <div class="squircle" style="width:46px;height:46px;background:${cfg.bg};display:flex;align-items:center;justify-content:center">${cfg.svg}</div>
+                <div style="font-size:12.5px;color:var(--text-2);line-height:1.45;max-height:46px;overflow:hidden">${esc(item.content)}</div>
+              </div>`;
+
+          card.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600" class="tabular">
+                ${RICH_ICONS['code-duotone'](14)}
+                <span>${item.expired ? '已到期 · 待清理' : `${item.ttlDays}天后过期`}</span>
+              </span>
+              <span style="color:var(--text-3)">${RICH_ICONS['dots']()}</span>
+            </div>
+
+            <div style="height:122px;border-radius:16px;overflow:hidden;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin:8px 0">${preview}</div>
+
+            <div>
+              <div style="font-size:15.5px;font-weight:700">${esc(item.title)}</div>
+              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px" class="tabular">${esc(item.timeLabel)}</div>
+            </div>
+
+            <div class="stack-btn-row" style="margin-top:8px">
+              <button class="stack-btn" data-act="later" style="background:var(--surface-2);color:var(--text-2)">
+                ${RICH_ICONS['later']()}
+                <span>稍后</span>
+              </button>
+              <button class="stack-btn" data-act="save" style="background:var(--save-block-bg);color:#ffffff;box-shadow:var(--accent-glow)">
+                ${RICH_ICONS['white-vault'](16)}
+                <span>永久保存</span>
+              </button>
+              <button class="stack-btn" data-act="del" style="background:var(--del-block-bg);color:#ffffff">
+                ${RICH_ICONS['white-trash'](16)}
+                <span>删除</span>
+              </button>
+            </div>
+          `;
+
+          const fly = (dir, cb) => {
+            card.style.transition = 'transform 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.24s ease';
+            card.style.transform = dir === 'right' ? 'translate(260px,-16px) rotate(15deg)' : dir === 'left' ? 'translate(-260px,-16px) rotate(-15deg)' : 'translate(0,-200px) scale(0.9)';
+            card.style.opacity = '0';
+            setTimeout(cb, 220);
+          };
+
+          if (isTop) {
+            card.querySelector('[data-act="later"]').onclick = () => fly('up', () => { state.stackSkipped.add(item.id); renderFannedStack(); });
+            card.querySelector('[data-act="save"]').onclick = () => fly('right', () => togglePermanentSave(item.id));
+            card.querySelector('[data-act="del"]').onclick = () => fly('left', () => deleteItem(item.id));
+
+            let sx = 0, dx = 0, active = false;
+            card.addEventListener('pointerdown', (e) => {
+              if (e.target.closest('button')) return;
+              sx = e.clientX; dx = 0; active = true;
+              card.classList.add('dragging');
+              card.setPointerCapture(e.pointerId);
+            });
+            card.addEventListener('pointermove', (e) => {
+              if (!active) return;
+              dx = e.clientX - sx;
+              card.style.transform = `translate(${dx}px, 0) rotate(${dx * 0.06}deg)`;
+            });
+            const up = () => {
+              if (!active) return;
+              active = false;
+              card.classList.remove('dragging');
+              if (dx > 80) fly('right', () => togglePermanentSave(item.id));
+              else if (dx < -80) fly('left', () => deleteItem(item.id));
+              else card.style.transform = 'translate(0,0) rotate(0deg)';
+            };
+            card.addEventListener('pointerup', up);
+            card.addEventListener('pointercancel', up);
+          }
+          stage.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+       * 7. CHROME HYDRATION & INTERACTION EVENTS
+       * ===================================================================== */
+      function setTheme(mode) {
+        state.theme = mode;
+        document.documentElement.dataset.theme = mode;
+        $('stage').dataset.theme = mode;
+        const metaTheme = $('metaThemeColor');
+        if (metaTheme) metaTheme.setAttribute('content', mode === 'dark' ? '#0b0d18' : '#f5f7fc');
+        $('btnLightMode').classList.toggle('active', mode === 'light');
+        $('btnDarkMode').classList.toggle('active', mode === 'dark');
+        $('phoneThemeToggle').innerHTML = mode === 'dark' ? RICH_ICONS['sun']() : RICH_ICONS['moon']();
+        toastIsland(mode === 'dark' ? '已切换至暗夜流光模式' : '已切换至极简浅色模式');
+      }
+
+      // Smart Zero-Config Classifier: Auto-detects Link / Pickup & Verification Code / Text
+      function classifySmartText(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return { type: 'text', label: '文本', title: '', codeValue: null, defaultTtl: 7 };
+
+        // 1. URL / Web Link
+        if (/^(https?:\/\/|www\.)\S+/i.test(trimmed) || /\b[a-z0-9-]+\.(com|cn|net|org|io|dev|app|me|cc)(\/\S*)?/i.test(trimmed)) {
+          const normalizedUrl = /^https?:\/\//i.test(trimmed) ? trimmed : (trimmed.startsWith('www.') ? 'https://' + trimmed : trimmed);
+          return {
+            type: 'link',
+            label: '链接',
+            title: trimmed.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0].slice(0, 22) || '网页链接',
+            content: normalizedUrl,
+            codeValue: null,
+            defaultTtl: 7
+          };
+        }
+
+        // 2. Pickup Code / Verification Code (Keywords, Cabinet A-B-C, or standalone 4-8 digit code)
+        const cabinetMatch = trimmed.match(/\b([A-Za-z0-9]{1,3}-\d{1,3}-\d{2,6})\b/);
+        const keywordCodeMatch = trimmed.match(/(?:取件码|验证码|提货码|取餐码|口令)[\s:：为是]*([A-Za-z0-9-]{3,12})/i);
+        const pureDigits = /^[A-Za-z]?\d{4,8}$/.test(trimmed);
+
+        if (cabinetMatch || keywordCodeMatch || pureDigits || /(取件码|验证码|提货码|丰巢|菜鸟驿站)/.test(trimmed)) {
+          const extracted = cabinetMatch?.[1] || keywordCodeMatch?.[1] || (trimmed.match(/\b\d{4,8}\b/)?.[0]) || trimmed.slice(0, 10);
+          return {
+            type: 'code',
+            label: '取件码',
+            title: trimmed.includes('验证码') ? `验证码：${extracted}` : `取件码：${extracted}`,
+            content: trimmed,
+            codeValue: extracted,
+            defaultTtl: 1
+          };
+        }
+
+        // 3. General Text / Memo
+        return {
+          type: 'text',
+          label: '文本',
+          title: trimmed.split('\n')[0].slice(0, 22),
+          content: trimmed,
+          codeValue: null,
+          defaultTtl: 7
+        };
+      }
+
+      function initChrome() {
+        $('dashHeadIcon').innerHTML = RICH_ICONS['chart']();
+        $('purgeTrashIcon').innerHTML = RICH_ICONS['trash-line']();
+        $('checkBannerIcon').innerHTML = RICH_ICONS['check-white']();
+        $('onboardingHelpBtn').innerHTML = RICH_ICONS['help']();
+        $('phoneThemeToggle').innerHTML = RICH_ICONS['sun']();
+        $('collapsedSearchBtn').innerHTML = RICH_ICONS['search']();
+        $('searchIconHolder').innerHTML = RICH_ICONS['search']();
+        $('fabPlusBtn').innerHTML = RICH_ICONS['plus']();
+        $('lockMiniIcon').innerHTML = RICH_ICONS['lock-amber']();
+        $('featuredPermIcon').innerHTML = RICH_ICONS['file-duotone'](24);
+        $('dropCloudHolder').innerHTML = RICH_ICONS['cloud-up']();
+        $('undoTrashMini').innerHTML = RICH_ICONS['trash-line']();
+        $('undoActionBtn').onclick = undoLastDelete;
+
+        // Dismiss Long-Press Context Menu on backdrop click
+        $('cardContextBackdrop').onclick = (e) => {
+          if (e.target === $('cardContextBackdrop')) closeCardContextMenu();
+        };
+
+        // Bottom Auto-Triage Omnibox Bar
+        $('omniImgBtn').innerHTML = RICH_ICONS['dock-img']();
+        $('omniFileBtn').innerHTML = RICH_ICONS['dock-folder']();
+        $('quickSendBtn').innerHTML = RICH_ICONS['send-up'](16);
+        $('omniImgBtn').onclick = () => $('hiddenImgPicker').click();
+        $('omniFileBtn').onclick = () => $('hiddenFilePicker').click();
+
+        const quickInput = $('quickAutoInput');
+        const liveChip = $('liveTypeChip');
+        const quickSend = $('quickSendBtn');
+
+        const syncOmnibarState = () => {
+          const val = quickInput.value.trim();
+          if (!val) {
+            liveChip.classList.remove('show');
+            quickSend.classList.remove('ready');
+            return;
+          }
+          const info = classifySmartText(val);
+          liveChip.dataset.kind = info.type;
+          liveChip.textContent = info.label;
+          liveChip.classList.add('show');
+          quickSend.classList.add('ready');
+        };
+
+        const submitOmnibar = () => {
+          const val = quickInput.value.trim();
+          if (!val) return;
+          const info = classifySmartText(val);
+          addNewMemo({
+            type: info.type,
+            title: info.title,
+            content: info.content,
+            codeValue: info.codeValue,
+            ttlDays: info.defaultTtl,
+            saved: false
+          }, `已自动归入「${info.label}」· ${info.defaultTtl}天后过期`);
+          quickInput.value = '';
+          syncOmnibarState();
+        };
+
+        quickInput.addEventListener('input', syncOmnibarState);
+        quickInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            submitOmnibar();
+          }
+        });
+        quickSend.onclick = submitOmnibar;
+
+        // Compose Sheet: Only Media Upload Tiles (Text/Link/Code are 100% auto-classified!)
+        const cGrid = $('composeQuickGrid');
+        cGrid.innerHTML = '';
+        [
+          { label: '上传图片', bg: 'var(--tile-doc)', svg: RICH_ICONS['img-duotone'](22), act: () => $('hiddenImgPicker').click() },
+          { label: '上传文件', bg: 'var(--tile-file)', svg: RICH_ICONS['file-duotone'](22), act: () => $('hiddenFilePicker').click() }
+        ].forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'compose-box squircle-card hover-lift';
+          btn.style.cssText = 'padding:12px 14px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:var(--text-1);font-size:13px;font-weight:600;font-family:var(--font-sans)';
+          btn.innerHTML = `<div class="squircle" style="width:36px;height:36px;background:${t.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0">${t.svg}</div><span>${t.label}</span>`;
+          btn.onclick = t.act;
+          cGrid.appendChild(btn);
+        });
+      }
+
+      /* =====================================================================
+       * 8. IOS 1/3 PARALLAX NAVIGATION + EDGE-SWIPE-BACK + REAL DETAIL VIEW
+       * ===================================================================== */
+      const runtimeFiles = new Map();
+      let activeNavPage = null;
+      let navCurrentX = 0;
+
+      function syncNavLayers(pageEl, x, pageW) {
+        const clamped = Math.max(0, Math.min(pageW, x));
+        const progress = clamped / pageW; // 0 = pushed page open, 1 = popped back
+        // 1) Current page translates 1:1 with finger
+        pageEl.style.transform = `translate3d(${clamped.toFixed(2)}px, 0, 0)`;
+        // 2) Previous page slides in from left at exact 1/3 parallax speed
+        const prevX = -(1 - progress) * (pageW / 3);
+        $('mainRootPage').style.transform = `translate3d(${prevX.toFixed(2)}px, 0, 0)`;
+        // 3) Scrim opacity decreases linearly with progress
+        $('navScrim').style.opacity = (0.42 * (1 - progress)).toFixed(3);
+      }
+
+      function pushNavPage(pageEl) {
+        const W = $('navViewport').offsetWidth || 366;
+        if (activeNavPage && activeNavPage !== pageEl) {
+          activeNavPage.classList.remove('mounted');
+          activeNavPage.style.transform = 'translate3d(100%, 0, 0)';
+        }
+        activeNavPage = pageEl;
+        pageEl.classList.add('mounted');
+        navCurrentX = W;
+        runCardSpring(pageEl, W, 0, -420, (x) => {
+          navCurrentX = x;
+          syncNavLayers(pageEl, x, W);
+        });
+      }
+
+      function popNavPage(initialVel = 360) {
+        if (!activeNavPage) return;
+        const pageEl = activeNavPage;
+        const W = $('navViewport').offsetWidth || 366;
+        runCardSpring(
+          pageEl,
+          navCurrentX,
+          W,
+          initialVel,
+          (x) => {
+            navCurrentX = x;
+            syncNavLayers(pageEl, x, W);
+          },
+          () => {
+            pageEl.classList.remove('mounted');
+            pageEl.style.transform = 'translate3d(100%, 0, 0)';
+            if (activeNavPage === pageEl) {
+              activeNavPage = null;
+              $('mainRootPage').style.transform = 'translate3d(0, 0, 0)';
+              $('navScrim').style.opacity = '0';
+            }
+          }
+        );
+      }
+
+      function bindEdgeSwipeBack(pageEl) {
+        let sx = 0, sy = 0, startNavX = 0, pageW = 366;
+        let lastX = 0, lastT = 0, vx = 0;
+        let dragging = false, axis = null;
+
+        pageEl.addEventListener('pointerdown', (e) => {
+          if (activeNavPage !== pageEl) return;
+          const rect = pageEl.getBoundingClientRect();
+          const localX = e.clientX - rect.left;
+          const onEdgeZone = Boolean(e.target.closest('[data-edge-zone]')) || localX <= 46;
+          if (!onEdgeZone) return;
+
+          const running = cardSprings.get(pageEl);
+          if (running) {
+            cancelAnimationFrame(running);
+            cardSprings.delete(pageEl);
+          }
+
+          pageW = $('navViewport').offsetWidth || 366;
+          sx = e.clientX; sy = e.clientY;
+          startNavX = navCurrentX;
+          lastX = e.clientX; lastT = performance.now(); vx = 0;
+          dragging = true; axis = null;
+          pageEl.setPointerCapture(e.pointerId);
+        });
+
+        pageEl.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const mx = e.clientX - sx;
+          const my = e.clientY - sy;
+          if (!axis && (Math.abs(mx) > 4 || Math.abs(my) > 4)) {
+            axis = Math.abs(mx) >= Math.abs(my) ? 'x' : 'y';
+          }
+          if (axis !== 'x') return;
+
+          const now = performance.now();
+          const dt = Math.max(1, now - lastT);
+          vx = vx * 0.35 + (((e.clientX - lastX) / dt) * 1000) * 0.65;
+          lastX = e.clientX; lastT = now;
+
+          navCurrentX = Math.max(0, Math.min(pageW, startNavX + mx));
+          syncNavLayers(pageEl, navCurrentX, pageW);
+        });
+
+        const endEdge = () => {
+          if (!dragging) return;
+          dragging = false;
+          if (axis !== 'x') return;
+
+          const progress = navCurrentX / pageW;
+          // Decide Complete Pop vs Snap Back by BOTH distance & release velocity!
+          const shouldPop = (progress >= 0.36 && vx > -260) || (navCurrentX > 20 && vx >= 460);
+          if (shouldPop) {
+            popNavPage(Math.max(320, vx));
+          } else {
+            runCardSpring(pageEl, navCurrentX, 0, vx, (x) => {
+              navCurrentX = x;
+              syncNavLayers(pageEl, x, pageW);
+            });
+          }
+        };
+        pageEl.addEventListener('pointerup', endEdge);
+        pageEl.addEventListener('pointercancel', endEdge);
+      }
+
+      function openDetailPage(id) {
+        const item = state.items.find(x => x.id === id);
+        if (!item) return;
+
+        const typeTitle = item.type === 'image' ? '图片详情' : item.type === 'file' ? '文件详情' : item.type === 'link' ? '链接详情' : item.type === 'code' ? '快捷码详情' : '闪存正文';
+        $('detailNavTitle').textContent = typeTitle;
+
+        const cfg = itemTileConfig(item, 24);
+        const realFile = runtimeFiles.get(item.id);
+        const body = $('detailBody');
+
+        let mediaOrContentHtml = '';
+        if (item.type === 'image' && item.imageUrl) {
+          mediaOrContentHtml = `
+            <div class="squircle-card" style="overflow:hidden;border:1px solid var(--border);background:var(--surface)">
+              <img src="${item.imageUrl}" alt="${esc(item.title)}" style="width:100%;max-height:250px;object-fit:contain;display:block;background:#070912" />
+            </div>
+            <div class="compose-box squircle-card" style="font-size:13.5px;color:var(--text-2);line-height:1.6">${esc(item.content)}</div>
+          `;
+        } else if (item.type === 'code') {
+          const codeVal = item.codeValue || item.content;
+          mediaOrContentHtml = `
+            <div class="compose-box squircle-card" style="text-align:center;padding:22px 16px">
+              <div style="font-size:12px;color:var(--text-2);margin-bottom:6px">识别到的取件码 / 验证码</div>
+              <div style="font-size:32px;font-weight:800;font-family:var(--font-mono);letter-spacing:0.08em;color:#10b981" class="tabular">${esc(codeVal)}</div>
+              <div style="font-size:12.5px;color:var(--text-2);margin-top:8px">${esc(item.content)}</div>
+            </div>
+          `;
+        } else if (item.type === 'link') {
+          mediaOrContentHtml = `
+            <div class="compose-box squircle-card" style="display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:13px;color:var(--text-2);word-break:break-all;line-height:1.55">${esc(item.content)}</div>
+              <a href="${esc(item.content)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:var(--accent-grad);color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;text-align:center">在浏览器中打开真实网页 ↗</a>
+            </div>
+          `;
+        } else if (item.type === 'file') {
+          const previewText = realFile?.textPreview
+            ? `<pre style="margin-top:10px;padding:11px;border-radius:12px;background:var(--phone-bg);border:1px solid var(--border);font-family:var(--font-mono);font-size:11.5px;color:var(--text-1);max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-word">${esc(realFile.textPreview)}</pre>`
+            : `<div style="margin-top:8px;font-size:12.5px;color:var(--text-2);line-height:1.55">${esc(item.content)}${realFile ? '' : '<br/><span style="color:var(--text-3);font-size:11.5px">（提示：这是演示占位文件；当你从电脑拖入或选择真实文件存入后，这里会直接预览文件内容并提供原文件打开/下载）</span>'}</div>`;
+          const downloadBtn = realFile?.url
+            ? `<a href="${realFile.url}" download="${esc(item.title)}" target="_blank" style="margin-top:10px;display:block;text-decoration:none;background:var(--accent-grad);color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;text-align:center">打开 / 下载真实原文件 (${formatSize(item.sizeMB)})</a>`
+            : '';
+          mediaOrContentHtml = `
+            <div class="compose-box squircle-card">
+              <div style="display:flex;align-items:center;gap:11px">
+                <div class="squircle" style="width:44px;height:44px;background:${cfg.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0">${cfg.svg}</div>
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:14.5px;font-weight:700;word-break:break-all">${esc(item.title)}</div>
+                  <div style="font-size:12px;color:var(--text-2);margin-top:2px" class="tabular">文件大小：${formatSize(item.sizeMB)}</div>
+                </div>
+              </div>
+              ${previewText}
+              ${downloadBtn}
+            </div>
+          `;
+        } else {
+          mediaOrContentHtml = `
+            <div class="compose-box squircle-card">
+              <textarea id="detailEditableNote" style="height:136px;user-select:text">${esc(item.content)}</textarea>
+              <div style="font-size:11px;color:var(--text-3);text-align:right">可直接编辑正文 · 自动保存</div>
+            </div>
+          `;
+        }
+
+        const lifeText = item.saved ? '永久保存' : item.expired ? '已过期' : `${item.ttlDays}天后过期`;
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:18px;font-weight:800;line-height:1.3">${esc(item.title)}</div>
+              <div style="font-size:12px;color:var(--text-2);margin-top:3px" class="tabular">${esc(item.timeLabel)} · ${lifeText}</div>
+            </div>
+          </div>
+
+          ${mediaOrContentHtml}
+
+          <div class="compose-box squircle-card" style="padding:12px 14px">
+            <div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:9px">修改保质期</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px" id="detailTtlBtns"></div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:2px">
+            <button type="button" id="detailTopAction" style="flex:1;border:1px solid var(--border);background:var(--surface);color:var(--text-1);padding:11px 8px;border-radius:14px;font-size:12.5px;font-weight:700;cursor:pointer">${item.topped ? '取消置顶' : '置顶此项'}</button>
+            <button type="button" id="detailCopyAction" style="flex:1;border:1px solid var(--border);background:var(--surface);color:var(--text-1);padding:11px 8px;border-radius:14px;font-size:12.5px;font-weight:700;cursor:pointer">复制内容</button>
+            <button type="button" id="detailDeleteAction" style="border:none;background:var(--del-block-bg);color:#fff;padding:11px 16px;border-radius:14px;font-size:12.5px;font-weight:700;cursor:pointer">删除</button>
+          </div>
+        `;
+
+        const editable = $('detailEditableNote');
+        if (editable) {
+          editable.oninput = (e) => {
+            item.content = e.target.value;
+            item.title = e.target.value.split('\n')[0].slice(0, 22) || '未命名备忘';
+            save();
+            renderFeed();
+          };
+        }
+
+        const ttlGrid = $('detailTtlBtns');
+        [
+          { label: '1天', days: 1, saved: false },
+          { label: '7天', days: 7, saved: false },
+          { label: '30天', days: 30, saved: false },
+          { label: '永久保存', days: null, saved: true }
+        ].forEach(opt => {
+          const isAct = (opt.saved && item.saved) || (!opt.saved && !item.saved && item.ttlDays === opt.days);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = opt.label;
+          b.style.cssText = `padding:8px 4px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid ${isAct ? 'transparent' : 'var(--border)'};background:${isAct ? 'var(--accent-grad)' : 'var(--surface-2)'};color:${isAct ? '#fff' : 'var(--text-2)'}`;
+          b.onclick = () => {
+            item.saved = opt.saved;
+            item.expired = false;
+            item.ttlDays = opt.days;
+            save();
+            renderAll(false);
+            openDetailPage(item.id);
+            toastIsland(opt.saved ? '已设为永久保存' : `保质期已改为 ${opt.label}`);
+          };
+          ttlGrid.appendChild(b);
+        });
+
+        $('detailTopAction').onclick = () => {
+          toggleTopItem(item.id);
+          openDetailPage(item.id);
+        };
+        $('detailCopyAction').onclick = () => {
+          navigator.clipboard?.writeText(item.codeValue || item.content).catch(() => {});
+          toastIsland('已复制到剪贴板');
+        };
+        $('detailDeleteAction').onclick = () => {
+          popNavPage(420);
+          setTimeout(() => {
+            const track = $('feedScroll').querySelector(`[data-id="${item.id}"]`);
+            deleteItem(item.id, track);
+          }, 240);
+        };
+
+        if (activeNavPage !== $('detailPushPage')) {
+          pushNavPage($('detailPushPage'));
+        }
+      }
+
+      function openCompose(type = 'text', prefill = '') {
+        state.composeType = type;
+        $('composeInput').value = prefill;
+        $('composeCount').textContent = `${prefill.length}/200`;
+        pushNavPage($('composeSheet'));
+        setTimeout(() => $('composeInput').focus({ preventScroll: true }), 220);
+      }
+
+      // Natural Sticky Scroll Search Bar + Header Search Icon (Zero Height Jump / Zero Clipping!)
+      function bindScrollCollapsibleSearch() {
+        const scroller = $('feedScroll');
+        const miniBtn = $('collapsedSearchBtn');
+        const input = $('searchInput');
+
+        scroller.addEventListener('scroll', () => {
+          miniBtn.classList.toggle('show', scroller.scrollTop > 38);
+        }, { passive: true });
+
+        miniBtn.onclick = () => {
+          scroller.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => input.focus({ preventScroll: true }), 180);
+        };
+      }
+
+      function renderAll(replay = false) {
+        renderFilters();
+        renderFeed();
+        renderDashboard(replay);
+        renderFannedStack();
+      }
+
+      $('btnLightMode').onclick = () => setTheme('light');
+      $('btnDarkMode').onclick = () => setTheme('dark');
+      $('phoneThemeToggle').onclick = () => setTheme(state.theme === 'dark' ? 'light' : 'dark');
+
+      $('fabPlusBtn').onclick = () => openCompose('text', '');
+      $('closeComposeBtn').onclick = () => popNavPage(380);
+      $('detailBackBtn').onclick = () => popNavPage(380);
+      bindEdgeSwipeBack($('detailPushPage'));
+      bindEdgeSwipeBack($('composeSheet'));
+      bindScrollCollapsibleSearch();
+      $('composeInput').oninput = (e) => {
+        const val = e.target.value;
+        $('composeCount').textContent = `${val.length}/200`;
+        const hint = $('composeAutoHint');
+        if (!val.trim()) {
+          hint.textContent = '智能识别：输入后自动归类';
+        } else {
+          const info = classifySmartText(val);
+          hint.textContent = `已自动识别为：${info.label}`;
+        }
+      };
+      $('ttlCycleRow').onclick = () => {
+        const seq = [1, 7, 30];
+        state.composeTtl = seq[(seq.indexOf(state.composeTtl) + 1) % seq.length];
+        $('ttlValLabel').textContent = `${state.composeTtl}天 ›`;
+      };
+      $('permToggle').onclick = () => {
+        state.composeSaved = !state.composeSaved;
+        $('permToggle').classList.toggle('on', state.composeSaved);
+      };
+      $('submitComposeBtn').onclick = () => {
+        const val = $('composeInput').value.trim();
+        if (!val) return;
+        const info = classifySmartText(val);
+        addNewMemo({
+          type: info.type,
+          title: info.title,
+          content: info.content,
+          codeValue: info.codeValue,
+          ttlDays: state.composeSaved ? null : state.composeTtl,
+          saved: state.composeSaved
+        }, state.composeSaved ? `已自动归入「${info.label}」· 永久保存` : `已自动归入「${info.label}」· ${state.composeTtl}天后过期`);
+        popNavPage(400);
+      };
+
+      $('searchInput').oninput = (e) => { state.search = e.target.value; renderFeed(); };
+
+      const handleLocalUpload = async (file) => {
+        if (file.type && file.type.startsWith('image/')) {
+          const r = new FileReader();
+          r.onload = () => {
+            addNewMemo({
+              type: 'image',
+              title: file.name,
+              content: `真实本地图片（${file.type || 'image'}），点击卡片可查看原图`,
+              imageUrl: r.result,
+              ttlDays: 30,
+              sizeMB: Math.max(0.1, Number((file.size / 1048576).toFixed(2)))
+            }, '已自动归入「图片」');
+          };
+          r.readAsDataURL(file);
+        } else {
+          const blobUrl = URL.createObjectURL(file);
+          let textPreview = '';
+          const isTextLike = file.type.startsWith('text/') || /\.(txt|md|json|csv|js|ts|py|swift|html|css|yml|xml|log)$/i.test(file.name);
+          if (isTextLike && file.size <= 512 * 1024) {
+            try { textPreview = (await file.text()).slice(0, 1200); } catch {}
+          }
+          const newId = 'file-' + Date.now();
+          runtimeFiles.set(newId, { url: blobUrl, textPreview, mime: file.type });
+          addNewMemo({
+            id: newId,
+            type: 'file',
+            title: file.name,
+            content: '已关联本地真实文件 · 点击进入详情可预览或下载原文件',
+            ttlDays: 30,
+            sizeMB: Math.max(0.05, Number((file.size / 1048576).toFixed(2)))
+          }, '已自动归入「文件」');
+        }
+        if (activeNavPage === $('composeSheet')) popNavPage(400);
+      };
+      $('hiddenFilePicker').onchange = (e) => { if (e.target.files[0]) handleLocalUpload(e.target.files[0]); e.target.value = ''; };
+      $('hiddenImgPicker').onchange = (e) => { if (e.target.files[0]) handleLocalUpload(e.target.files[0]); e.target.value = ''; };
+
+      const screen = $('phoneScreen');
+      screen.addEventListener('dragover', (e) => { e.preventDefault(); $('dropMask').classList.add('show'); });
+      screen.addEventListener('dragleave', (e) => { if (e.target === screen) $('dropMask').classList.remove('show'); });
+      screen.addEventListener('drop', (e) => {
+        e.preventDefault();
+        $('dropMask').classList.remove('show');
+        Array.from(e.dataTransfer.files || []).forEach(handleLocalUpload);
+      });
+
+      $('purgeExpiredBtn').onclick = () => {
+        const exp = state.items.filter(x => x.expired && !x.saved);
+        if (!exp.length) { toastIsland('当前没有过期内容'); return; }
+        state.items = state.items.filter(x => !(x.expired && !x.saved));
+        save();
+        renderAll(true);
+        toastIsland(`已自动清理 ${exp.length} 条过期内容`);
+      };
+
+      $('resetDemoCard').onclick = () => {
+        state.items = seedData();
+        state.stackSkipped.clear();
+        state.filter = 'all';
+        save();
+        $('feedScroll').scrollTo({ top: 0 });
+        renderAll(true);
+        toastIsland('已重置演示数据并重播 Count-Up');
+      };
+
+      $('filterSavedLink').onclick = () => {
+        state.filter = 'saved';
+        renderFilters();
+        renderFeed();
+        toastIsland('已筛选全部永久保存内容');
+      };
+
+      // 1-Click Live Physics Spring Demo: Right-Swipe (永久保存) -> Left-Swipe (删除) -> Center!
+      $('quickDemoSwipeBtn').onclick = () => {
+        const cards = document.querySelectorAll('.memo-card');
+        if (!cards.length) return;
+        const firstCard = cards[0];
+        const track = firstCard.closest('.swipe-track');
+        const saveBtn = track.querySelector('.swipe-solid-save');
+        const delBtn = track.querySelector('.swipe-solid-del');
+        const sync = (x) => {
+          firstCard.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+          saveBtn.classList.toggle('active-side', x > 0.5);
+          delBtn.classList.toggle('active-side', x < -0.5);
+        };
+        runCardSpring(firstCard, 0, 102, 340, sync, () => {
+          setTimeout(() => {
+            runCardSpring(firstCard, 102, -96, -380, sync, () => {
+              setTimeout(() => runCardSpring(firstCard, -96, 0, 220, sync), 680);
+            });
+          }, 650);
+        });
+      };
+
+      /* =====================================================================
+       * 9. DYNAMIC FIRST-LAUNCH ONBOARDING TUTORIAL (CLEAN, ANIMATED, CONCISE)
+       * ===================================================================== */
+      const ONBOARDING_KEY = 'fluxdrop_onboarding_v1';
+      let obStep = 0;
+
+      function initOnboarding() {
+        $('obSendIcon').innerHTML = RICH_ICONS['send-up'](12);
+        $('obAutoBadges').innerHTML = [
+          { label: '链接', bg: 'var(--tile-link)', svg: RICH_ICONS['link-duotone'](20) },
+          { label: '取件码', bg: 'var(--tile-code)', svg: RICH_ICONS['code-duotone'](20) },
+          { label: '图片/文件', bg: 'var(--tile-file)', svg: RICH_ICONS['file-duotone'](20) }
+        ].map(b => `
+          <div class="ob-s1-chip">
+            <div class="squircle" style="width:44px;height:44px;background:${b.bg};display:flex;align-items:center;justify-content:center">${b.svg}</div>
+            <span>${b.label}</span>
+          </div>
+        `).join('');
+
+        $('obTtlVisual').innerHTML = `
+          <div class="ob-s2-row">
+            <div class="squircle" style="width:36px;height:36px;background:var(--tile-code);display:flex;align-items:center;justify-content:center;flex-shrink:0">${RICH_ICONS['code-duotone'](18)}</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+                <span>取件码：5827</span>
+                <span style="color:var(--text-2);font-size:10.5px">默认 7 天清理</span>
+              </div>
+              <div class="ob-ttl-progress"><div class="ob-ttl-fill"></div></div>
+            </div>
+          </div>
+          <div class="ob-s2-row ob-perm-glow">
+            <div class="squircle" style="width:36px;height:36px;background:var(--tile-save);display:flex;align-items:center;justify-content:center;flex-shrink:0">${RICH_ICONS['save-duotone'](18)}</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+                <span>项目方案.pdf</span>
+                <span style="color:#f59e0b;font-size:10.5px">永久保存</span>
+              </div>
+              <div style="font-size:10.5px;color:var(--text-2);margin-top:2px">重要资料长期锁定，永不误删</div>
+            </div>
+          </div>
+        `;
+
+        $('obGestureVisual').innerHTML = `
+          <div class="ob-s3-bg-save">${RICH_ICONS['white-vault'](14)}<span style="margin-left:4px">永久保存</span></div>
+          <div class="ob-s3-bg-del"><span style="margin-right:4px">删除</span>${RICH_ICONS['white-trash'](14)}</div>
+          <div class="ob-s3-card">
+            <div class="squircle" style="width:34px;height:34px;background:var(--tile-doc);display:flex;align-items:center;justify-content:center;flex-shrink:0">${RICH_ICONS['doc-duotone'](17)}</div>
+            <div style="text-align:left;flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:5px">
+                <span class="top-pin-badge">${RICH_ICONS['pin-up'](9)}<span>置顶</span></span>
+                <span style="font-size:12px;font-weight:700;color:var(--text-1)">会议纪要</span>
+              </div>
+              <div style="font-size:10px;color:var(--text-2);margin-top:1px">左右滑动 · 长按置顶</div>
+            </div>
+          </div>
+        `;
+
+        const overlay = $('onboardingOverlay');
+        const track = $('obTrack');
+        const nextBtn = $('obNextBtn');
+        const dots = Array.from($('obDots').querySelectorAll('.ob-dot'));
+
+        const syncStep = (idx) => {
+          obStep = Math.max(0, Math.min(2, idx));
+          track.style.transform = `translate3d(-${obStep * 100}%, 0, 0)`;
+          dots.forEach((d, i) => d.classList.toggle('active', i === obStep));
+          nextBtn.textContent = obStep === 2 ? '开始使用闪存舱' : '下一步';
+        };
+
+        const showOnboarding = () => {
+          syncStep(0);
+          overlay.classList.add('visible');
+        };
+
+        const dismissOnboarding = () => {
+          overlay.classList.remove('visible');
+          try { localStorage.setItem(ONBOARDING_KEY, '1'); } catch {}
+        };
+
+        dots.forEach(d => {
+          d.onclick = () => syncStep(Number(d.dataset.step || 0));
+        });
+        nextBtn.onclick = () => {
+          if (obStep < 2) syncStep(obStep + 1);
+          else dismissOnboarding();
+        };
+        $('obSkipBtn').onclick = dismissOnboarding;
+        $('onboardingHelpBtn').onclick = showOnboarding;
+
+        // Smooth horizontal swipe between onboarding slides
+        const vp = $('obViewport');
+        let sx = 0, dragging = false;
+        vp.addEventListener('pointerdown', (e) => {
+          sx = e.clientX;
+          dragging = true;
+          vp.setPointerCapture(e.pointerId);
+        });
+        const endObSwipe = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          const dx = e.clientX - sx;
+          if (dx < -40 && obStep < 2) syncStep(obStep + 1);
+          else if (dx > 40 && obStep > 0) syncStep(obStep - 1);
+        };
+        vp.addEventListener('pointerup', endObSwipe);
+        vp.addEventListener('pointercancel', endObSwipe);
+
+        let seen = false;
+        try { seen = localStorage.getItem(ONBOARDING_KEY) === '1'; } catch {}
+        if (!seen) {
+          showOnboarding();
+        }
+      }
+
+      initChrome();
+      initOnboarding();
+      renderAll(true);
+    })();
+  </script>
+</body>
+</html>
