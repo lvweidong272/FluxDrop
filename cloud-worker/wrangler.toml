@@ -1,0 +1,15 @@
+name = "fluxdrop-cloud-sync"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["0 4 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fluxdrop-db"
+database_id = "REPLACE_WITH_YOUR_FREE_D1_ID"
+
+[[r2_buckets]]
+binding = "BLOBS"
+bucket_name = "fluxdrop-blobs"

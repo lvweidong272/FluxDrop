@@ -4,16 +4,20 @@ import UIKit
 struct DropCardView: View {
     let item: DropItem
     let palette: FluxPalette
-    let localImageURL: URL?
+    let thumbnailImage: UIImage?
+    let isDownloading: Bool
     let onTap: () -> Void
     let onToggleTop: () -> Void
     let onTogglePin: () -> Void
+    let onRename: () -> Void
     let onCopy: () -> Void
     let onDelete: () -> Void
 
     @State private var dragX: CGFloat = 0
     @State private var baseOffset: CGFloat = 0
     @State private var pastHalf = false
+    /// 0 = undecided, 1 = horizontal card swipe, -1 = vertical list scroll (zero state updates!)
+    @State private var gestureAxis: Int = 0
 
     private var tileStyle: (bg: Color, fg: Color, symbol: String) {
         if item.pinned {
@@ -41,12 +45,12 @@ struct DropCardView: View {
                     } label: {
                         HStack(spacing: 6) {
                             Image(systemName: "bookmark")
-                                .font(.system(size: 15, weight: .semibold))
+                                .font(.system(size: 16, weight: .semibold))
                             Text(item.pinned ? "取消保存" : "永久保存")
-                                .font(.system(size: 12.5, weight: .bold))
+                                .font(.system(size: 14.5, weight: .bold))
                         }
                         .foregroundStyle(.white)
-                        .padding(.leading, 20)
+                        .padding(.leading, 22)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                         .background(palette.saveBlockGradient)
                     }
@@ -58,95 +62,109 @@ struct DropCardView: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "trash")
-                                    .font(.system(size: 15, weight: .semibold))
+                                    .font(.system(size: 16, weight: .semibold))
                                 Text("删除")
-                                    .font(.system(size: 12.5, weight: .bold))
+                                    .font(.system(size: 14.5, weight: .bold))
                             }
                             .foregroundStyle(.white)
-                            .padding(.trailing, 20)
+                            .padding(.trailing, 22)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(palette.deleteBlockGradient)
                 }
 
-                // 100% Opaque Foreground Card (Single Clean Reorder Handle on Right!)
-                HStack(spacing: 12) {
+                // 100% Opaque Foreground Card with Enlarged Readable Typography
+                HStack(spacing: 13) {
                     ZStack {
-                        RoundedRectangle(cornerRadius: 13, style: .continuous)
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .fill(tileStyle.bg)
-                            .frame(width: 46, height: 46)
+                            .frame(width: 50, height: 50)
 
-                        if item.type == .image, !item.pinned, let url = localImageURL, let img = UIImage(contentsOfFile: url.path) {
+                        if item.type == .image, let img = thumbnailImage {
                             Image(uiImage: img)
                                 .resizable()
                                 .scaledToFill()
-                                .frame(width: 46, height: 46)
-                                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                                .frame(width: 50, height: 50)
+                                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                         } else {
                             Image(systemName: tileStyle.symbol)
                                 .symbolRenderingMode(.monochrome)
-                                .font(.system(size: 19, weight: .medium))
+                                .font(.system(size: 21, weight: .medium))
                                 .foregroundStyle(tileStyle.fg)
                         }
                     }
 
-                    VStack(alignment: .leading, spacing: 3.5) {
+                    VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 6) {
                             if item.topped {
                                 HStack(spacing: 2.5) {
                                     Image(systemName: "arrow.up")
-                                        .font(.system(size: 9.5, weight: .bold))
-                                    Text("置顶")
                                         .font(.system(size: 10.5, weight: .bold))
+                                    Text("置顶")
+                                        .font(.system(size: 12, weight: .bold))
                                 }
                                 .foregroundStyle(palette.linkFG)
-                                .padding(.horizontal, 5.5)
-                                .padding(.vertical, 1.5)
-                                .background(palette.linkFG.opacity(0.14), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(palette.linkFG.opacity(0.15), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                             }
                             Text(item.title)
-                                .font(.system(size: 15, weight: .semibold))
+                                .font(.system(size: 17, weight: .semibold))
                                 .foregroundStyle(palette.textPrimary)
                                 .lineLimit(1)
                         }
 
-                        if item.pinned {
-                            Text("永久保存")
-                                .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(palette.saveFG)
-                        } else if item.lifeStatus == .expired {
-                            HStack(spacing: 4) {
-                                Text("\(item.timeDisplay) ·").foregroundStyle(palette.textTertiary)
-                                Text("已过期").fontWeight(.semibold).foregroundStyle(Color(hex: 0xF43F5E))
+                        HStack(spacing: 6) {
+                            if item.isPendingLargeDownload {
+                                HStack(spacing: 4) {
+                                    if isDownloading {
+                                        ProgressView().scaleEffect(0.65)
+                                        Text("正在校验下载…")
+                                    } else {
+                                        Image(systemName: "icloud.and.arrow.down")
+                                        Text("点击下载 · \(item.formattedSize)")
+                                    }
+                                }
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(palette.accent)
+                            } else if item.pinned {
+                                Text("永久保存")
+                                    .font(.system(size: 13.5, weight: .semibold))
+                                    .foregroundStyle(palette.saveFG)
+                            } else if item.lifeStatus == .expired {
+                                HStack(spacing: 4) {
+                                    Text("\(item.timeDisplay) ·").foregroundStyle(palette.textTertiary)
+                                    Text("已过期").fontWeight(.semibold).foregroundStyle(Color(hex: 0xF43F5E))
+                                }
+                                .font(.system(size: 13.5))
+                            } else {
+                                Text("\(item.timeDisplay) · \(item.lifeLabel)")
+                                    .font(.system(size: 13.5))
+                                    .foregroundStyle(palette.textSecondary)
                             }
-                            .font(.system(size: 12))
-                        } else {
-                            Text("\(item.timeDisplay) · \(item.lifeLabel)")
-                                .font(.system(size: 12))
-                                .foregroundStyle(palette.textSecondary)
                         }
                     }
 
-                    Spacer()
+                    Spacer(minLength: 4)
 
                     HStack(spacing: 7) {
-                        if item.type == .file {
+                        if (item.type == .file || item.type == .image) && !item.isPendingLargeDownload {
                             Text(item.formattedSize)
-                                .font(.system(size: 11, design: .monospaced))
+                                .font(.system(size: 12.5, design: .monospaced))
                                 .foregroundStyle(palette.textTertiary)
                         }
                         Image(systemName: "equal")
-                            .font(.system(size: 13.5, weight: .semibold))
+                            .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(palette.textTertiary.opacity(0.75))
-                            .frame(width: 24, height: 28)
+                            .frame(width: 26, height: 30)
                     }
                 }
-                .padding(.leading, 13)
-                .padding(.trailing, 11)
-                .padding(.vertical, 12)
-                .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(item.topped ? palette.linkFG.opacity(0.28) : palette.border, lineWidth: 1))
+                .padding(.leading, 14)
+                .padding(.trailing, 12)
+                .padding(.vertical, 14)
+                .background(palette.surface, in: RoundedRectangle(cornerRadius: 21, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 21, style: .continuous).stroke(item.topped ? palette.linkFG.opacity(0.32) : palette.border, lineWidth: 1))
                 .offset(x: dragX)
                 .onTapGesture {
                     if dragX != 0 {
@@ -157,11 +175,16 @@ struct DropCardView: View {
                     }
                 }
                 .onLongPressGesture(minimumDuration: 0.30, maximumDistance: 8) {
-                    // Stationary long-press pins/unpins card to top; moving >8pt hands off cleanly to drag-to-reorder!
                     Haptics.medium()
                     onToggleTop()
                 }
                 .contextMenu {
+                    Button {
+                        onRename()
+                    } label: {
+                        Label("自定义重命名", systemImage: "pencil")
+                    }
+
                     Button {
                         onToggleTop()
                     } label: {
@@ -189,13 +212,19 @@ struct DropCardView: View {
                     }
                 }
                 .simultaneousGesture(
-                    DragGesture(minimumDistance: 12)
+                    DragGesture(minimumDistance: 16)
                         .onChanged { val in
-                            guard abs(val.translation.width) > abs(val.translation.height) else { return }
-                            let raw = baseOffset + val.translation.width
+                            let dx = val.translation.width
+                            let dy = val.translation.height
+                            if gestureAxis == 0 {
+                                gestureAxis = abs(dx) > abs(dy) * 1.15 ? 1 : -1
+                            }
+                            // Strictly ignore vertical scrolling so UIScrollView bounces cleanly at 120Hz!
+                            guard gestureAxis == 1 else { return }
+
+                            let raw = baseOffset + dx
                             let sign: CGFloat = raw < 0 ? -1 : 1
                             let absRaw = abs(raw)
-                            // C-infinity smooth continuous damping curve (zero piecewise jumps!)
                             let damped = (absRaw * rowW) / (rowW + 0.16 * absRaw)
                             let nextX = sign * min(rowW, damped)
                             let nowHalf = abs(nextX) >= rowW * 0.5
@@ -206,23 +235,23 @@ struct DropCardView: View {
                             dragX = nextX
                         }
                         .onEnded { val in
+                            defer { gestureAxis = 0 }
+                            guard gestureAxis == 1 else { return }
                             let vx = val.predictedEndTranslation.width - val.translation.width
                             if dragX <= -rowW * 0.5 || (dragX < -78 && vx < -140) {
-                                // Left swipe > 50% width: Auto-delete + Undo snackbar
                                 triggerSmoothDelete(rowWidth: rowW)
                             } else if dragX >= rowW * 0.5 || (dragX > 78 && vx > 140) {
-                                // Right swipe > 50% width: ONLY Permanent Save (never mixed with 置顶!)
                                 withAnimation(.spring(response: 0.3, dampingFraction: 0.92)) {
                                     dragX = 0; baseOffset = 0; pastHalf = false
                                 }
                                 onTogglePin()
                             } else if dragX < -42 {
                                 withAnimation(.spring(response: 0.3, dampingFraction: 0.92)) {
-                                    dragX = -88; baseOffset = -88; pastHalf = false
+                                    dragX = -92; baseOffset = -92; pastHalf = false
                                 }
                             } else if dragX > 42 {
                                 withAnimation(.spring(response: 0.3, dampingFraction: 0.92)) {
-                                    dragX = 96; baseOffset = 96; pastHalf = false
+                                    dragX = 104; baseOffset = 104; pastHalf = false
                                 }
                             } else {
                                 withAnimation(.spring(response: 0.3, dampingFraction: 0.92)) {
@@ -233,8 +262,8 @@ struct DropCardView: View {
                 )
             }
         }
-        .frame(height: 70)
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .frame(height: 80)
+        .clipShape(RoundedRectangle(cornerRadius: 21, style: .continuous))
         .shadow(color: Color.black.opacity(palette.isDark ? 0.32 : 0.04), radius: 12, y: 4)
     }
 

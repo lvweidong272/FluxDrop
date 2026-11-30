@@ -5,3 +5,9 @@ ios/dist/
 ios/*.xcodeproj
 ios/*.xcworkspace
 *.ipa
+
+pc/hub_storage/
+pc/Downloads/
+pc/pc_settings.txt
+*.mp4
+

@@ -9,8 +9,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "2"
     TARGETED_DEVICE_FAMILY: "1"
     SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
 
@@ -35,7 +35,11 @@ targets:
           - UIInterfaceOrientationPortrait
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
-        NSPhotoLibraryUsageDescription: "用于将相册中的图片或截图快速暂存至闪存舱"
+        NSPhotoLibraryUsageDescription: "用于将相册中的图片或截图快速暂存并离线识别文字"
+        NSLocalNetworkUsageDescription: "用于通过专属同步密钥与您的电脑桌面端极速互传文件与剪贴板"
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.fluxdrop.ios

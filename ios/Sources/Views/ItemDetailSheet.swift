@@ -10,6 +10,7 @@ struct ComposeSheetView: View {
 
     @State private var selectedTTL: TTLPreset = .days7
     @State private var isPermanent = false
+    @State private var customImageTitle: String = ""
     @State private var fileImporterPresented = false
     @State private var selectedPhoto: PhotosPickerItem?
 
@@ -20,18 +21,19 @@ struct ComposeSheetView: View {
         }
         return "已自动识别为：\(DropClassifier.classify(text: trimmed, ttl: .days7).type.label)"
     }
+
     var body: some View {
         ZStack {
-            palette.background.ignoresSafeArea()
+            palette.surface.ignoresSafeArea()
 
             VStack(spacing: 16) {
                 HStack {
                     Button("取消") { dismiss() }
-                        .font(.system(size: 15))
+                        .font(.system(size: 16.5))
                         .foregroundStyle(palette.textSecondary)
                     Spacer()
-                    Text("发送闪存")
-                        .font(.system(size: 16, weight: .bold))
+                    Text("存入闪存舱")
+                        .font(.system(size: 18, weight: .bold))
                         .foregroundStyle(palette.textPrimary)
                     Spacer()
                     Button {
@@ -39,40 +41,48 @@ struct ComposeSheetView: View {
                         dismiss()
                     } label: {
                         Text("发送")
-                            .font(.system(size: 13.5, weight: .semibold))
+                            .font(.system(size: 15.5, weight: .semibold))
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 6)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 7.5)
                             .background(palette.accentGradient, in: Capsule())
                     }
                     .disabled(draftText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
 
-                VStack(alignment: .trailing, spacing: 6) {
+                VStack(alignment: .trailing, spacing: 8) {
                     TextEditor(text: $draftText)
                         .scrollContentBackground(.hidden)
-                        .font(.system(size: 15))
+                        .font(.system(size: 17))
                         .foregroundStyle(palette.textPrimary)
-                        .frame(height: 110)
+                        .frame(height: 118)
 
                     HStack {
                         Text(autoRecognitionHint)
-                            .font(.system(size: 11.5, weight: .semibold))
+                            .font(.system(size: 13.5, weight: .semibold))
                             .foregroundStyle(palette.accent)
                         Spacer()
-                        Text("\(min(200, draftText.count))/200")
-                            .font(.system(size: 11.5))
+                        Text("\(min(500, draftText.count))/500")
+                            .font(.system(size: 13))
                             .monospacedDigit()
                             .foregroundStyle(palette.textTertiary)
                     }
                 }
-                .padding(12)
-                .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .padding(14)
+                .background(palette.background, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(palette.border, lineWidth: 1))
 
-                HStack(spacing: 10) {
+                TextField("可选：为即将上传的图片指定自定义名称（留空则自动识别）", text: $customImageTitle)
+                    .font(.system(size: 14.5))
+                    .foregroundStyle(palette.textPrimary)
+                    .padding(.horizontal, 14)
+                    .frame(height: 44)
+                    .background(palette.background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(palette.border, lineWidth: 1))
+
+                HStack(spacing: 12) {
                     PhotosPicker(selection: $selectedPhoto, matching: .images) {
-                        quickTile(title: "上传图片", symbol: "photo", bg: palette.docTileBG, fg: palette.docFG)
+                        quickTile(title: "上传图片（智能识图）", symbol: "photo", bg: palette.docTileBG, fg: palette.docFG)
                     }
                     Button { fileImporterPresented = true } label: {
                         quickTile(title: "上传文件", symbol: "folder", bg: palette.fileTileBG, fg: palette.fileFG)
@@ -87,36 +97,36 @@ struct ComposeSheetView: View {
                     } label: {
                         HStack {
                             Text("保质期")
-                                .font(.system(size: 14.5, weight: .medium))
+                                .font(.system(size: 16, weight: .medium))
                                 .foregroundStyle(palette.textPrimary)
                             Spacer()
                             Text(isPermanent ? "永久保存" : selectedTTL.shortLabel)
-                                .font(.system(size: 14))
+                                .font(.system(size: 15.5))
                                 .foregroundStyle(palette.textSecondary)
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 12, weight: .semibold))
+                                .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(palette.textTertiary)
                         }
-                        .padding(14)
+                        .padding(15)
                     }
 
                     Divider().overlay(palette.border)
 
                     Toggle(isOn: $isPermanent) {
                         Text("重要内容（永久保存）")
-                            .font(.system(size: 14.5, weight: .medium))
+                            .font(.system(size: 16, weight: .medium))
                             .foregroundStyle(palette.textPrimary)
                     }
                     .tint(palette.accent)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 11)
                 }
-                .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .background(palette.background, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(palette.border, lineWidth: 1))
 
                 Spacer()
             }
-            .padding(.top, 26)
+            .padding(.top, 28)
             .padding(.horizontal, 18)
             .padding(.bottom, 18)
         }
@@ -132,7 +142,12 @@ struct ComposeSheetView: View {
             guard let item = newValue else { return }
             Task {
                 if let data = try? await item.loadTransferable(type: Data.self) {
-                    store.importImage(data: data, ttl: isPermanent ? .forever : selectedTTL)
+                    let chosenName = customImageTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+                    store.importImage(
+                        data: data,
+                        customName: chosenName.isEmpty ? nil : chosenName,
+                        ttl: isPermanent ? .forever : selectedTTL
+                    )
                     dismiss()
                 }
             }
@@ -140,103 +155,23 @@ struct ComposeSheetView: View {
     }
 
     private func quickTile(title: String, symbol: String, bg: LinearGradient, fg: Color) -> some View {
-        VStack(spacing: 7) {
+        VStack(spacing: 8) {
             ZStack {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 13, style: .continuous)
                     .fill(bg)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 46, height: 46)
                 Image(systemName: symbol)
                     .symbolRenderingMode(.monochrome)
-                    .font(.system(size: 18, weight: .medium))
+                    .font(.system(size: 20, weight: .medium))
                     .foregroundStyle(fg)
             }
             Text(title)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(palette.textPrimary)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 11)
-        .background(palette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .padding(.vertical, 13)
+        .background(palette.background, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(palette.border, lineWidth: 1))
-    }
-}
-
-struct ItemDetailSheet: View {
-    let item: DropItem
-    @ObservedObject var store: DropStore
-    let palette: FluxPalette
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        ZStack {
-            palette.background.ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 16) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(item.title)
-                            .font(.system(size: 18, weight: .bold))
-                            .foregroundStyle(palette.textPrimary)
-                        Text("\(item.timeDisplay) · \(item.lifeLabel)")
-                            .font(.system(size: 12.5))
-                            .foregroundStyle(palette.textSecondary)
-                    }
-                    Spacer()
-                    Button { dismiss() } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(palette.textSecondary)
-                            .frame(width: 30, height: 30)
-                            .background(palette.surfaceSubtle, in: Circle())
-                    }
-                }
-
-                Text(item.content)
-                    .font(.system(size: 15))
-                    .foregroundStyle(palette.textPrimary)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(14)
-                    .background(palette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-
-                HStack(spacing: 10) {
-                    Button {
-                        store.copyToClipboard(item.content)
-                    } label: {
-                        Label("复制", systemImage: "doc.on.doc")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(palette.textPrimary)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(palette.surface, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-                    }
-
-                    Button {
-                        store.togglePin(id: item.id)
-                    } label: {
-                        Label(item.pinned ? "取消保存" : "永久保存", systemImage: "archivebox.fill")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(palette.saveBlockGradient, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-                    }
-
-                    Button {
-                        store.delete(id: item.id)
-                        dismiss()
-                    } label: {
-                        Image(systemName: "trash.fill")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 48, height: 44)
-                            .background(palette.deleteBlockGradient, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-                    }
-                }
-                Spacer()
-            }
-            .padding(20)
-        }
-        .presentationDetents([.medium])
-        .presentationDragIndicator(.visible)
     }
 }

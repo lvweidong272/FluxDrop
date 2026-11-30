@@ -21,18 +21,18 @@ struct SwipeCleanupDeckView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("卡片栈整理")
-                            .font(.system(size: 20, weight: .bold))
+                            .font(.system(size: 22, weight: .bold))
                             .foregroundStyle(palette.textPrimary)
                         Text("左右滑动或点击下方按钮快速整理")
-                            .font(.system(size: 12.5))
+                            .font(.system(size: 14))
                             .foregroundStyle(palette.textSecondary)
                     }
                     Spacer()
                     Button { dismiss() } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.system(size: 15, weight: .bold))
                             .foregroundStyle(palette.textSecondary)
-                            .frame(width: 32, height: 32)
+                            .frame(width: 34, height: 34)
                             .background(palette.surfaceSubtle, in: Circle())
                     }
                 }
@@ -41,19 +41,19 @@ struct SwipeCleanupDeckView: View {
 
                 ZStack {
                     if queue.isEmpty {
-                        VStack(spacing: 12) {
+                        VStack(spacing: 14) {
                             Image(systemName: "checkmark.shield.fill")
                                 .symbolRenderingMode(.hierarchical)
-                                .font(.system(size: 36))
+                                .font(.system(size: 40))
                                 .foregroundStyle(palette.codeFG)
                             Text("暂存卡片已全部整理")
-                                .font(.system(size: 17, weight: .bold))
+                                .font(.system(size: 19, weight: .bold))
                                 .foregroundStyle(palette.textPrimary)
                             Button("完成返回") { dismiss() }
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(.system(size: 16, weight: .semibold))
                                 .foregroundStyle(.white)
-                                .padding(.horizontal, 22)
-                                .padding(.vertical, 10)
+                                .padding(.horizontal, 24)
+                                .padding(.vertical, 11)
                                 .background(palette.accentGradient, in: Capsule())
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -82,39 +82,35 @@ struct SwipeCleanupDeckView: View {
             HStack {
                 HStack(spacing: 5) {
                     Image(systemName: "checkmark.shield.fill")
-                        .font(.system(size: 12))
+                        .font(.system(size: 13))
                         .foregroundStyle(palette.saveFG)
                     Text(item.lifeLabel)
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.system(size: 13.5, weight: .semibold))
                         .foregroundStyle(palette.textPrimary)
                 }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
+                .padding(.horizontal, 11)
+                .padding(.vertical, 5.5)
                 .background(palette.surfaceSubtle, in: Capsule())
 
                 Spacer()
-
-                Image(systemName: "ellipsis")
-                    .foregroundStyle(palette.textTertiary)
             }
 
-            // Content Preview Area
             ZStack {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(palette.surfaceSubtle)
-                if item.type == .image, let url = store.localURL(for: item), let img = UIImage(contentsOfFile: url.path) {
+                if item.type == .image, let img = store.previewImage(for: item) {
                     Image(uiImage: img)
                         .resizable()
                         .scaledToFill()
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 } else {
-                    VStack(spacing: 10) {
+                    VStack(spacing: 12) {
                         Image(systemName: item.type.sfSymbol)
                             .symbolRenderingMode(.hierarchical)
-                            .font(.system(size: 28))
+                            .font(.system(size: 32))
                             .foregroundStyle(palette.accent)
                         Text(item.content)
-                            .font(.system(size: 14))
+                            .font(.system(size: 16))
                             .foregroundStyle(palette.textSecondary)
                             .multilineTextAlignment(.center)
                             .lineLimit(4)
@@ -125,18 +121,17 @@ struct SwipeCleanupDeckView: View {
             .frame(maxWidth: .infinity)
             .frame(height: 190)
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)
-                    .font(.system(size: 18, weight: .bold))
+                    .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(palette.textPrimary)
                 Text(item.timeDisplay)
-                    .font(.system(size: 12))
+                    .font(.system(size: 13.5))
                     .foregroundStyle(palette.textTertiary)
             }
 
             Spacer(minLength: 0)
 
-            // 3 Tactile Vector Action Buttons
             HStack(spacing: 10) {
                 stackButton(title: "稍后", symbol: "arrow.uturn.backward", bg: AnyShapeStyle(palette.surfaceSubtle), fg: palette.textSecondary) {
                     skippedIDs.insert(item.id)
@@ -185,16 +180,16 @@ struct SwipeCleanupDeckView: View {
                 action()
             }
         } label: {
-            VStack(spacing: 4) {
+            VStack(spacing: 5) {
                 Image(systemName: symbol)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: 16, weight: .semibold))
                 Text(title)
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 14, weight: .semibold))
             }
             .foregroundStyle(fg)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 10)
-            .background(bg, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+            .padding(.vertical, 11)
+            .background(bg, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
     }
 }

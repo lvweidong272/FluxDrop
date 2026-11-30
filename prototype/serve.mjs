@@ -7,10 +7,11 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const htmlPath = path.join(__dirname, 'standalone.html');
 const iconPath = path.join(__dirname, 'apple-touch-icon.png');
+const promoVideoPath = path.join(__dirname, '..', '闪存舱_FluxDrop_演进与介绍宣传片.mp4');
 const PORT = Number(process.env.PORT || 5173);
 
 const server = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
+  const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   if (urlPath === '/' || urlPath === '/index.html' || urlPath === '/standalone.html') {
     fs.readFile(htmlPath, (err, data) => {
       if (err) {
@@ -23,6 +24,37 @@ const server = http.createServer((req, res) => {
         'Cache-Control': 'no-store'
       });
       res.end(data);
+    });
+    return;
+  }
+  if (urlPath === '/promo.mp4' || urlPath === '/闪存舱_FluxDrop_演进与介绍宣传片.mp4') {
+    fs.stat(promoVideoPath, (err, stat) => {
+      if (err || !stat.isFile()) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Promo video not found');
+        return;
+      }
+      const range = req.headers.range;
+      if (range) {
+        const parts = range.replace(/bytes=/, '').split('-');
+        const start = parseInt(parts[0], 10);
+        const end = parts[1] ? parseInt(parts[1], 10) : stat.size - 1;
+        const chunkSize = end - start + 1;
+        res.writeHead(206, {
+          'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': chunkSize,
+          'Content-Type': 'video/mp4'
+        });
+        fs.createReadStream(promoVideoPath, { start, end }).pipe(res);
+      } else {
+        res.writeHead(200, {
+          'Content-Length': stat.size,
+          'Accept-Ranges': 'bytes',
+          'Content-Type': 'video/mp4'
+        });
+        fs.createReadStream(promoVideoPath).pipe(res);
+      }
     });
     return;
   }

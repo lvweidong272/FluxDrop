@@ -21,14 +21,14 @@ struct ComposerBarView: View {
     }
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 9) {
             PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
                 Image(systemName: "photo")
-                    .font(.system(size: 15, weight: .medium))
+                    .font(.system(size: 17, weight: .medium))
                     .foregroundStyle(palette.textSecondary)
-                    .frame(width: 36, height: 36)
-                    .background(palette.surfaceSubtle, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(palette.border, lineWidth: 1))
+                    .frame(width: 42, height: 42)
+                    .background(palette.surfaceSubtle, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous).stroke(palette.border, lineWidth: 1))
             }
 
             Button {
@@ -36,16 +36,16 @@ struct ComposerBarView: View {
                 fileImporterPresented = true
             } label: {
                 Image(systemName: "folder")
-                    .font(.system(size: 15, weight: .medium))
+                    .font(.system(size: 17, weight: .medium))
                     .foregroundStyle(palette.textSecondary)
-                    .frame(width: 36, height: 36)
-                    .background(palette.surfaceSubtle, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(palette.border, lineWidth: 1))
+                    .frame(width: 42, height: 42)
+                    .background(palette.surfaceSubtle, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous).stroke(palette.border, lineWidth: 1))
             }
 
             HStack(spacing: 6) {
-                TextField("输入文字、链接或取件码，自动归类...", text: $quickText)
-                    .font(.system(size: 13.5))
+                TextField("输入文字、链接或取件码，自动归类…", text: $quickText)
+                    .font(.system(size: 15.5))
                     .foregroundStyle(palette.textPrimary)
                     .submitLabel(.send)
                     .onSubmit {
@@ -54,34 +54,34 @@ struct ComposerBarView: View {
 
                 if let detected = liveDetectedType {
                     Text(detected.label)
-                        .font(.system(size: 10.5, weight: .bold))
+                        .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(chipColor(for: detected))
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 2.5)
-                        .background(chipColor(for: detected).opacity(0.15), in: Capsule())
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3.5)
+                        .background(chipColor(for: detected).opacity(0.16), in: Capsule())
                         .transition(.scale.combined(with: .opacity))
                 }
             }
-            .padding(.leading, 11)
-            .padding(.trailing, 7)
-            .frame(height: 38)
-            .background(palette.surfaceSubtle, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(palette.border, lineWidth: 1))
+            .padding(.leading, 13)
+            .padding(.trailing, 8)
+            .frame(height: 44)
+            .background(palette.surfaceSubtle, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(palette.border, lineWidth: 1))
 
             Button {
                 submitAutoClassified()
             } label: {
                 Image(systemName: "arrow.up")
-                    .font(.system(size: 14.5, weight: .bold))
+                    .font(.system(size: 16.5, weight: .bold))
                     .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
+                    .frame(width: 42, height: 42)
                     .background(palette.accentGradient, in: Circle())
                     .opacity(trimmedInput.isEmpty ? 0.42 : 1.0)
             }
             .disabled(trimmedInput.isEmpty)
         }
         .padding(.horizontal, 12)
-        .padding(.top, 9)
+        .padding(.top, 10)
         .padding(.bottom, 10)
         .background(.ultraThinMaterial)
         .overlay(alignment: .top) {
@@ -97,8 +97,7 @@ struct ComposerBarView: View {
             guard let item = newValue else { return }
             Task {
                 if let data = try? await item.loadTransferable(type: Data.self) {
-                    let suffix = Int(Date().timeIntervalSince1970) % 10000
-                    store.importImage(data: data, suggestedName: "风景照片_\(suffix).jpg")
+                    store.importImage(data: data)
                 }
                 selectedPhotoItem = nil
             }

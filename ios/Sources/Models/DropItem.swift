@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 enum DropItemType: String, Codable, CaseIterable, Equatable {
     case note
@@ -75,6 +76,8 @@ enum LifeStatus {
 }
 
 struct DropItem: Identifiable, Codable, Equatable {
+    static let autoSyncMaxMB: Double = 2.0
+
     var id: UUID = UUID()
     var type: DropItemType
     var title: String
@@ -89,6 +92,17 @@ struct DropItem: Identifiable, Codable, Equatable {
     var expiresAt: Date?
     var pinned: Bool
     var topped: Bool = false
+
+    // V2 Cross-Device Sync & SHA-256 On-Demand Transfer Metadata (All Optional for 100% backward compatibility)
+    var sha256: String? = nil
+    var previewBase64: String? = nil
+    var remotePendingDownload: Bool? = nil
+    var originDevice: String? = nil
+    var updatedAt: Date? = nil
+
+    var isPendingLargeDownload: Bool {
+        remotePendingDownload == true && localFileName == nil
+    }
 
     var lifeStatus: LifeStatus {
         if pinned || expiresAt == nil { return .pinned }
@@ -132,6 +146,22 @@ struct DropItem: Identifiable, Codable, Equatable {
     }
 }
 
+enum CryptoHasher {
+    static func sha256Hex(of data: Data) -> String {
+        let digest = SHA256.hash(data: data)
+        return digest.map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func vaultId(for rawSyncKey: String) -> String {
+        let normalized = rawSyncKey
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .uppercased()
+        guard !normalized.isEmpty else { return "" }
+        let salted = Data(("FluxDropVaultV2::" + normalized).utf8)
+        return sha256Hex(of: salted)
+    }
+}
+
 enum DropClassifier {
     static func classify(text raw: String, ttl: TTLPreset) -> DropItem {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -151,11 +181,13 @@ enum DropClassifier {
                 title: rest.isEmpty ? domain : rest,
                 content: urlStr,
                 domain: domain,
-                sizeMB: 0.2,
+                sizeMB: 0.05,
                 createdAt: now,
                 ttlHours: ttl.hours,
                 expiresAt: expiresAt,
-                pinned: pinned
+                pinned: pinned,
+                originDevice: "iPhone",
+                updatedAt: now
             )
         }
 
@@ -170,11 +202,13 @@ enum DropClassifier {
                 type: .code,
                 title: trimmed.contains("码") ? trimmed : "取件码：\(extracted)",
                 content: extracted,
-                sizeMB: 0.1,
+                sizeMB: 0.02,
                 createdAt: now,
                 ttlHours: ttl.hours,
                 expiresAt: expiresAt,
-                pinned: pinned
+                pinned: pinned,
+                originDevice: "iPhone",
+                updatedAt: now
             )
         }
 
@@ -184,11 +218,13 @@ enum DropClassifier {
             type: .note,
             title: title,
             content: trimmed,
-            sizeMB: 0.3,
+            sizeMB: max(0.02, Double(trimmed.utf8.count) / 1_048_576.0),
             createdAt: now,
             ttlHours: ttl.hours,
             expiresAt: expiresAt,
-            pinned: pinned
+            pinned: pinned,
+            originDevice: "iPhone",
+            updatedAt: now
         )
     }
 }
